@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VibeGuard — IDE-first security scanner for AI-generated code. Catch hallucinated packages, hardcoded secrets, unsafe configs, and common AI coding mistakes in real time.">
+  <meta name="theme-color" content="#0B1120">
+  <title>VibeGuard — IDE-first security scanner for AI-generated code</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/VibeGuardIcon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Noise overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-container">
+      <a href="#hero" class="logo">
+        <div class="logo-icon">
+          <img src="./assets/VibeGuardIcon.svg" alt="" width="24" height="24">
+        </div>
+        <span class="logo-text">VibeGuard</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#problem" data-i18n="nav.why">Why</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+        <a href="#demo" data-i18n="nav.demo">Demo</a>
+        <a href="#integrations" data-i18n="nav.integrations">Integrations</a>
+        <a href="#community" data-i18n="nav.community">Community</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://github.com/Unclecheng-li/VibeGuard" target="_blank" rel="noopener" class="github-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          <span data-i18n="navActions.star">Star</span>
+        </a>
+        <a href="#integrations" class="cta-btn hidden-sm" data-i18n="navActions.getStarted">Get Started</a>
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">中文</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#problem" data-i18n="nav.why">Why</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+      <a href="#demo" data-i18n="nav.demo">Demo</a>
+      <a href="#integrations" data-i18n="nav.integrations">Integrations</a>
+      <a href="#community" data-i18n="nav.community">Community</a>
+      <button class="lang-toggle-mobile" id="langToggleMobile">中文</button>
+      <a href="#integrations" class="mobile-cta" data-i18n="navActions.getStarted">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-particles"></div>
+      <div class="container hero-content">
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.badge">Open source on GitHub</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-i18n="hero.title1">Catch what </span><span class="text-gradient" data-i18n="hero.titleHighlight">AI missed</span><br>
+          <span class="text-ink" data-i18n="hero.title2">in your code</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          IDE-first security scanner for AI-generated code. Detect hallucinated packages,
+          hardcoded secrets, unsafe configs, and common AI coding mistakes — as you type.
+        </p>
+        <div class="hero-buttons">
+          <a href="#integrations" class="btn btn-primary">
+            <span data-i18n="hero.install">Install VibeGuard</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#demo" class="btn btn-secondary" data-i18n="hero.seeAction">See it in action</a>
+        </div>
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span data-i18n="hero.highlightRealtime">Real-time IDE diagnostics</span>
+          </div>
+          <div class="highlight-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="hero.highlightLayers">L1 / L2 / L3 layered detection</span>
+          </div>
+          <div class="highlight-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-i18n="hero.highlightPlatforms">VSCode + JetBrains + CLI</span>
+          </div>
+          <div class="highlight-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="hero.highlightSecrets">Secrets & hallucination detection</span>
+          </div>
+        </div>
+
+        <div class="code-window">
+          <div class="code-header">
+            <div class="code-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="code-filename">unsafe-ai-sample.ts</span>
+          </div>
+          <div class="code-body">
+            <pre><code><span class="comment">// VibeGuard flags AI-generated risks as you type</span>
+<span class="keyword">import</span> <span class="string">"react-virtualized-auto-sizer"</span>; <span class="warning">⚠ hallucinated package</span>
+
+<span class="keyword">const</span> OPENAI_API_KEY = <span class="string">"sk-proj-aaaaaaaaaaaaaaaaaaaaaaaa"</span>; <span class="warning">⚠ hardcoded secret</span>
+
+<span class="keyword">const</span> app = {
+  debug: <span class="boolean">true</span>, <span class="warning">⚠ unsafe config</span>
+};
+
+<span class="keyword">export function</span> <span class="function">renderPreview</span>(userInput: <span class="type">string</span>) {
+  document.<span class="function">getElementById</span>(<span class="string">"preview"</span>)!.innerHTML = userInput; <span class="warning">⚠ XSS via innerHTML</span>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+      <div class="container">
+        <p class="trust-label" data-i18n="trust.label">Works where you code</p>
+        <div class="badges">
+          <div class="badge-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-i18n="trust.vscode">VSCode</span>
+          </div>
+          <div class="badge-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span data-i18n="trust.jetbrains">JetBrains</span>
+          </div>
+          <div class="badge-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            <span data-i18n="trust.node">Node.js 22 LTS</span>
+          </div>
+          <div class="badge-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            <span data-i18n="trust.rust">Rust LSP</span>
+          </div>
+          <div class="badge-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6-3.9a1.72 1.72 0 0 0-1.7 0l-10 6.5C2.8 9.1 2 10.2 2 10.8v6.3c0 1 .6 1.9 1.5 2.3l6 3.9a1.72 1.72 0 0 0 1.7 0l10-6.5c.9-.5 1.8-1.5 1.8-2.5Z"/><path d="M10 21.8V14L2.5 9.1"/><path d="M10 14l11.5-6.9"/><path d="M14 19.8l-4-2.6"/><path d="M18 16.9l-4-2.5"/></svg>
+            <span data-i18n="trust.docker">Docker Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number" data-target="50" data-suffix="ms">0</div>
+            <div class="stat-label" data-i18n="stats.latency">L1 detection latency</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="3" data-suffix="">0</div>
+            <div class="stat-label" data-i18n="stats.layers">Detection layers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="5" data-suffix="+">0</div>
+            <div class="stat-label" data-i18n="stats.integrations">Editor & platform integrations</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="100" data-suffix="%">0</div>
+            <div class="stat-label" data-i18n="stats.opensource">Open source core</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="problem-section section">
+      <div class="glow-right"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="problem.eyebrow">Why VibeGuard?</span>
+          <h2 class="section-title" data-i18n="problem.title">AI coding assistants are fast — but they make dangerous mistakes</h2>
+          <p class="section-desc" data-i18n="problem.desc">VibeGuard catches those mistakes as you type, before they reach production.</p>
+        </div>
+        <div class="cards-grid four-cols">
+          <div class="card glow-border">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <h3 data-i18n="problem.hallucinatedTitle">Hallucinated packages</h3>
+            <p data-i18n="problem.hallucinatedDesc">AI invents plausible npm, PyPI, Cargo, Go, and Maven package names. VibeGuard verifies them against registries before you install.</p>
+          </div>
+          <div class="card glow-border">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+            </div>
+            <h3 data-i18n="problem.secretsTitle">Hardcoded secrets</h3>
+            <p data-i18n="problem.secretsDesc">API keys, tokens, and credentials left in source are caught with provider-specific signatures and entropy scoring.</p>
+          </div>
+          <div class="card glow-border">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3 data-i18n="problem.configTitle">Unsafe configurations</h3>
+            <p data-i18n="problem.configDesc">Debug mode, wildcard CORS, disabled TLS, and weak password hashing are flagged with mechanical quick fixes.</p>
+          </div>
+          <div class="card glow-border">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <h3 data-i18n="problem.patternsTitle">Insecure AI patterns</h3>
+            <p data-i18n="problem.patternsDesc">Injection, XSS, SSRF, path traversal, and unsafe redirects are detected by L2 AST analysis and L3 semantic checks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Terminal Demo -->
+    <section class="terminal-demo-section section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="terminal.eyebrow">Live Scan</span>
+          <h2 class="section-title"><span data-i18n="terminal.title">Watch it </span><span class="text-gradient" data-i18n="terminal.titleHighlight">work</span></h2>
+          <p class="section-desc" data-i18n="terminal.desc">A real VibeGuard CLI scan, replayed line by line.</p>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span data-i18n="terminal.header">vibeguard-cli</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-line">
+              <span class="terminal-prompt">$</span>
+              <span class="terminal-command" id="typedCommand"></span>
+              <span class="terminal-cursor" id="terminalCursor">_</span>
+            </div>
+            <div class="terminal-output" id="terminalOutput"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section section alt-bg">
+      <div class="glow-center"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="features.eyebrow">Key Features</span>
+          <h2 class="section-title"><span data-i18n="features.title">Security that fits </span><span class="text-gradient" data-i18n="features.titleHighlight">your workflow</span></h2>
+          <p class="section-desc" data-i18n="features.desc">From IDE autocomplete to CI pipelines, VibeGuard layers security checks where AI-generated code actually lives.</p>
+        </div>
+        <div class="cards-grid three-cols">
+          <div class="card feature-card glow-border">
+            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></div>
+            <h3 data-i18n="features.vscodeTitle">VSCode Extension</h3>
+            <p data-i18n="features.vscodeDesc">Real-time diagnostics with a findings sidebar, quick fixes, and edit-time scanning.</p>
+          </div>
+          <div class="card feature-card glow-border">
+            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+            <h3 data-i18n="features.jetbrainsTitle">JetBrains Plugin</h3>
+            <p data-i18n="features.jetbrainsDesc">Bundled LSP server for JetBrains 2025.2+ IDEs with matching diagnostics and code actions.</p>
+          </div>
+          <div class="card feature-card glow-border">
+            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3 data-i18n="features.l1Title">L1 Hallucination Detector</h3>
+            <p data-i18n="features.l1Desc">Instant package checks across 5 registries, Java class imports, hardcoded secrets, and 31 AI error patterns.</p>
+          </div>
+          <div class="card feature-card glow-border">
+            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .586.396"/><path d="M6 18a4 4 0 0 1-1.758-1.136"/><path d="M19.758 16.864A4 4 0 0 1 18 18"/></svg></div>
+            <h3 data-i18n="features.l2Title">L2 Tree-sitter SAST</h3>
+            <p data-i18n="features.l2Desc">JS/TS/Python/Java injection, XSS, SSRF, deserialization, redirects, and info leakage detection.</p>
+          </div>
+          <div class="card feature-card glow-border">
+            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg></div>
+            <h3 data-i18n="features.cliTitle">CLI Scanner</h3>
+            <p data-i18n="features.cliDesc">Local and CI usage with JSON, SARIF, and Markdown output. Docker-ready for any pipeline.</p>
+          </div>
+          <div class="card feature-card glow-border">
+            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
+            <h3 data-i18n="features.dashboardTitle">Team Dashboard</h3>
+            <p data-i18n="features.dashboardDesc">Deployable dashboard with developer risk, compliance evidence, trend views, and audit logs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture-section section">
+      <div class="glow-left"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="architecture.eyebrow">Architecture</span>
+          <h2 class="section-title"><span class="text-gradient" data-i18n="architecture.title">Three layers</span><span data-i18n="architecture.titleHighlight"> of defense, one smooth experience</span></h2>
+          <p class="section-desc" data-i18n="architecture.desc">VibeGuard runs fast local checks first, then escalates to deeper static and semantic analysis only when needed.</p>
+        </div>
+
+        <div class="arch-diagram">
+          <div class="arch-box">
+            <strong data-i18n="architecture.editor">Editor / IDE</strong>
+            <div class="arch-sub" data-i18n="architecture.editorSub">VSCode · JetBrains · Any LSP Client</div>
+          </div>
+          <div class="arch-line"><span class="arch-flow"></span></div>
+          <div class="arch-box highlighted">
+            <strong data-i18n="architecture.lsp">VibeGuard LSP</strong>
+            <div class="arch-sub" data-i18n="architecture.lspSub">Node / Rust</div>
+          </div>
+          <div class="arch-layers">
+            <div class="arch-layer"><span class="layer-pulse"></span><strong data-i18n="architecture.layerL1">L1</strong><span data-i18n="architecture.layerSpeed1">&lt; 50 ms</span></div>
+            <div class="arch-layer"><span class="layer-pulse"></span><strong data-i18n="architecture.layerL2">L2</strong><span data-i18n="architecture.layerSpeed2">&lt; 2 s</span></div>
+            <div class="arch-layer"><span class="layer-pulse"></span><strong data-i18n="architecture.layerL3">L3</strong><span data-i18n="architecture.layerSpeed3">&lt; 5 s</span></div>
+          </div>
+          <div class="arch-bottom">
+            <div class="arch-box small" data-i18n="architecture.findingsDb">SQLite findings.db</div>
+            <div class="arch-box small" data-i18n="architecture.registries">npm / PyPI / Cargo / Go / Maven</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="arch-table">
+            <thead>
+              <tr><th data-i18n="architecture.tableLayer">Layer</th><th data-i18n="architecture.tableWhat">What</th><th data-i18n="architecture.tableSpeed">Speed</th><th data-i18n="architecture.tableHow">How</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="layer-name">L1</td><td data-i18n="architecture.l1What">Hallucinated packages, secrets, config, AI patterns</td><td data-i18n="architecture.l1Speed">&lt; 50 ms</td><td data-i18n="architecture.l1How">Regex + entropy + seed catalog</td></tr>
+              <tr><td class="layer-name">L2</td><td data-i18n="architecture.l2What">SQL injection, XSS, SSRF, path traversal, etc.</td><td data-i18n="architecture.l2Speed">&lt; 2 s</td><td data-i18n="architecture.l2How">Tree-sitter WASM AST analysis</td></tr>
+              <tr><td class="layer-name">L3</td><td data-i18n="architecture.l3What">Missing auth/rate-limit/validation, semantic gaps</td><td data-i18n="architecture.l3Speed">&lt; 5 s</td><td data-i18n="architecture.l3How">LLM + local heuristics</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo-section section alt-bg">
+      <div class="glow-right"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="demo.eyebrow">Demo</span>
+          <h2 class="section-title"><span data-i18n="demo.title">See VibeGuard in </span><span class="text-gradient" data-i18n="demo.titleHighlight">your editor</span><span data-i18n="demo.titleRest"></span></h2>
+          <p class="section-desc" data-i18n="demo.desc">From the first keystroke to the final commit, VibeGuard keeps unsafe AI-generated code out of production.</p>
+        </div>
+
+        <div class="video-card" id="videoCard">
+          <img src="./assets/demonstration/realtime-diagnostic.png" alt="VibeGuard demo preview" loading="lazy">
+          <div class="play-button">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div class="video-label" data-i18n="demo.videoLabel">Watch the 14-second CLI demo</div>
+        </div>
+
+        <div class="screenshots-grid">
+          <div class="screenshot-card" data-img="./assets/demonstration/realtime-diagnostic.png">
+            <div class="screenshot-img">
+              <img src="./assets/demonstration/realtime-diagnostic.png" alt="Real-time diagnostics" loading="lazy">
+            </div>
+            <div class="screenshot-info">
+              <h3 data-i18n="demo.realtimeTitle">Real-time diagnostics</h3>
+              <p data-i18n="demo.realtimeDesc">Issues surface instantly as you edit, with severity indicators and rule IDs.</p>
+            </div>
+          </div>
+          <div class="screenshot-card" data-img="./assets/demonstration/hover-tooltip.png">
+            <div class="screenshot-img">
+              <img src="./assets/demonstration/hover-tooltip.png" alt="Hover for details" loading="lazy">
+            </div>
+            <div class="screenshot-info">
+              <h3 data-i18n="demo.hoverTitle">Hover for details</h3>
+              <p data-i18n="demo.hoverDesc">Rich tooltips explain why a package is suspicious and suggest verified alternatives.</p>
+            </div>
+          </div>
+          <div class="screenshot-card" data-img="./assets/demonstration/quick-fix.png">
+            <div class="screenshot-img">
+              <img src="./assets/demonstration/quick-fix.png" alt="Quick Fix menu" loading="lazy">
+            </div>
+            <div class="screenshot-info">
+              <h3 data-i18n="demo.quickfixTitle">Quick Fix menu</h3>
+              <p data-i18n="demo.quickfixDesc">Apply safe mechanical fixes — read secrets from env, swap unsafe calls, ignore false positives.</p>
+            </div>
+          </div>
+          <div class="screenshot-card" data-img="./assets/demonstration/problems-panel.png">
+            <div class="screenshot-img">
+              <img src="./assets/demonstration/problems-panel.png" alt="Problems panel" loading="lazy">
+            </div>
+            <div class="screenshot-info">
+              <h3 data-i18n="demo.problemsTitle">Problems panel</h3>
+              <p data-i18n="demo.problemsDesc">All findings across your workspace in one place, ready for review and batch action.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section id="integrations" class="integrations-section section">
+      <div class="glow-left"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="integrations.eyebrow">Integrations</span>
+          <h2 class="section-title"><span data-i18n="integrations.title">Install VibeGuard </span><span class="text-gradient" data-i18n="integrations.titleHighlight">anywhere</span><span data-i18n="integrations.titleRest"> you ship code</span></h2>
+          <p class="section-desc" data-i18n="integrations.desc">One scanner, many surfaces. Plug it into your editor, terminal, container pipeline, or GitHub workflow.</p>
+        </div>
+
+        <div class="tabs">
+          <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="vscode" data-i18n="integrations.tabVscode">VSCode</button>
+            <button class="tab-btn" data-tab="jetbrains" data-i18n="integrations.tabJetbrains">JetBrains</button>
+            <button class="tab-btn" data-tab="cli" data-i18n="integrations.tabCli">CLI</button>
+            <button class="tab-btn" data-tab="docker" data-i18n="integrations.tabDocker">Docker</button>
+            <button class="tab-btn" data-tab="github" data-i18n="integrations.tabGithub">GitHub Action</button>
+          </div>
+          <div class="tab-content">
+            <div class="tab-panel active" data-panel="vscode">
+              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> <span data-i18n="integrations.vscodeTitle">VSCode</span></div>
+              <div class="code-block"><pre><code>ext install vibeguard.vibeguard</code></pre><button class="copy-btn" data-code="ext install vibeguard.vibeguard" data-i18n="integrations.copy">Copy</button></div>
+              <a href="#" class="tab-link" data-i18n="integrations.vscodeLink">Open in VSCode Marketplace →</a>
+            </div>
+            <div class="tab-panel" data-panel="jetbrains">
+              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> <span data-i18n="integrations.jetbrainsTitle">JetBrains</span></div>
+              <div class="code-block"><pre><code>Settings → Plugins → Marketplace → Search VibeGuard</code></pre><button class="copy-btn" data-code="Settings → Plugins → Marketplace → Search VibeGuard" data-i18n="integrations.copy">Copy</button></div>
+              <a href="#" class="tab-link" data-i18n="integrations.jetbrainsLink">Open in JetBrains Marketplace →</a>
+            </div>
+            <div class="tab-panel" data-panel="cli">
+              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg> <span data-i18n="integrations.cliTitle">CLI</span></div>
+              <div class="code-block"><pre><code>git clone https://github.com/Unclecheng-li/VibeGuard.git</code></pre><button class="copy-btn" data-code="git clone https://github.com/Unclecheng-li/VibeGuard.git" data-i18n="integrations.copy">Copy</button></div>
+              <div class="code-block"><pre><code>cd VibeGuard && npm install && npm run build</code></pre><button class="copy-btn" data-code="cd VibeGuard && npm install && npm run build" data-i18n="integrations.copy">Copy</button></div>
+              <div class="code-block"><pre><code>node dist/cli.js scan . --fail-on high</code></pre><button class="copy-btn" data-code="node dist/cli.js scan . --fail-on high" data-i18n="integrations.copy">Copy</button></div>
+            </div>
+            <div class="tab-panel" data-panel="docker">
+              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6-3.9a1.72 1.72 0 0 0-1.7 0l-10 6.5C2.8 9.1 2 10.2 2 10.8v6.3c0 1 .6 1.9 1.5 2.3l6 3.9a1.72 1.72 0 0 0 1.7 0l10-6.5c.9-.5 1.8-1.5 1.8-2.5Z"/><path d="M10 21.8V14L2.5 9.1"/><path d="M10 14l11.5-6.9"/><path d="M14 19.8l-4-2.6"/><path d="M18 16.9l-4-2.5"/></svg> <span data-i18n="integrations.dockerTitle">Docker</span></div>
+              <div class="code-block"><pre><code>docker build -t vibeguard:local .</code></pre><button class="copy-btn" data-code="docker build -t vibeguard:local ." data-i18n="integrations.copy">Copy</button></div>
+              <div class="code-block"><pre><code>docker run --rm -v "$PWD:/workspace" vibeguard:local scan /workspace --fail-on high</code></pre><button class="copy-btn" data-code='docker run --rm -v "$PWD:/workspace" vibeguard:local scan /workspace --fail-on high' data-i18n="integrations.copy">Copy</button></div>
+            </div>
+            <div class="tab-panel" data-panel="github">
+              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> <span data-i18n="integrations.tabGithub">GitHub Action</span></div>
+              <p class="code-label" data-i18n="integrations.githubLabel">Add to .github/workflows/vibeguard.yml</p>
+              <div class="code-block"><pre><code>- uses: vibeguard/vibeguard@v1
+  with:
+    path: .
+    mode: full-scan
+    fail_on: critical
+    sarif: vibeguard.sarif</code></pre><button class="copy-btn" data-code="- uses: vibeguard/vibeguard@v1
+  with:
+    path: .
+    mode: full-scan
+    fail_on: critical
+    sarif: vibeguard.sarif" data-i18n="integrations.copy">Copy</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community-section section alt-bg">
+      <div class="glow-top"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="community.eyebrow">Community</span>
+          <h2 class="section-title"><span data-i18n="community.title">Join the </span><span class="text-gradient" data-i18n="community.titleHighlight">VibeGuard Community</span></h2>
+          <p class="section-desc" data-i18n="community.desc">Connect with developers, contribute to the project, and get support from the community.</p>
+        </div>
+
+        <div class="community-grid">
+          <div class="community-card">
+            <h3 data-i18n="community.chatTitle">Join Our Chat</h3>
+            <p data-i18n="community.chatDesc">Connect with other VibeGuard users and developers in real-time.</p>
+            <div class="qr-code">
+              <img src="./assets/社区交流群.jpg" alt="Community Chat QR Code" loading="lazy">
+            </div>
+            <p class="qr-desc" data-i18n="community.chatQrDesc">Scan the QR code to join the community chat</p>
+          </div>
+
+          <div class="community-card">
+            <h3 data-i18n="community.devTitle">Developer Group</h3>
+            <p data-i18n="community.devDesc">Discuss development, contribute code, and shape the future of VibeGuard.</p>
+            <div class="qr-code">
+              <img src="./assets/开发者群聊.png" alt="Developer Group QR Code" loading="lazy">
+            </div>
+            <p class="qr-desc" data-i18n="community.devQrDesc">Scan the QR code to join the developer group</p>
+          </div>
+        </div>
+
+        <div class="contribute-section">
+          <h3 data-i18n="community.contributeTitle">Contribute to VibeGuard</h3>
+          <p data-i18n="community.contributeDesc">Help improve VibeGuard by reporting issues, suggesting features, or submitting pull requests.</p>
+          <div class="contribute-buttons">
+            <a href="https://github.com/Unclecheng-li/VibeGuard/issues" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="community.reportIssues">Report Issues</a>
+            <a href="https://github.com/Unclecheng-li/VibeGuard" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="community.contributeCode">Contribute Code</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <div class="logo-icon">
+              <img src="./assets/VibeGuardIcon.svg" alt="" width="24" height="24">
+            </div>
+            <span class="logo-text">VibeGuard</span>
+          </a>
+          <p data-i18n="footer.brand">IDE-first security scanner for AI-generated code. Catch what AI missed before it reaches production.</p>
+          <a href="https://github.com/Unclecheng-li/VibeGuard" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.product">Product</h4>
+          <ul>
+            <li><a href="#features" data-i18n="footer.features">Features</a></li>
+            <li><a href="#architecture" data-i18n="footer.architecture">Architecture</a></li>
+            <li><a href="#demo" data-i18n="footer.demo">Demo</a></li>
+            <li><a href="#community" data-i18n="footer.communityLink">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.resources">Resources</h4>
+          <ul>
+            <li><a href="https://github.com/Unclecheng-li/VibeGuard#readme" target="_blank" rel="noopener" data-i18n="footer.documentation">Documentation</a></li>
+            <li><a href="https://github.com/Unclecheng-li/VibeGuard#cli" target="_blank" rel="noopener" data-i18n="footer.cliRef">CLI Reference</a></li>
+            <li><a href="https://github.com/Unclecheng-li/VibeGuard#configuration" target="_blank" rel="noopener" data-i18n="footer.configuration">Configuration</a></li>
+            <li><a href="https://github.com/Unclecheng-li/VibeGuard#github-action" target="_blank" rel="noopener" data-i18n="footer.githubAction">GitHub Action</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.community">Community</h4>
+          <ul>
+            <li><a href="https://github.com/Unclecheng-li/VibeGuard" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a></li>
+            <li><a href="https://github.com/Unclecheng-li/VibeGuard/issues" target="_blank" rel="noopener" data-i18n="footer.issues">Issues</a></li>
+            <li><a href="https://github.com/Unclecheng-li/VibeGuard/discussions" target="_blank" rel="noopener" data-i18n="footer.discussions">Discussions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.legal">Legal</h4>
+          <ul>
+            <li><a href="https://github.com/Unclecheng-li/VibeGuard/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">MIT License</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer.bottom1">© 2026 VibeGuard contributors. MIT License.</p>
+        <p data-i18n="footer.bottom2">Built with care for developers who ship AI-generated code.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal" id="imageModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <img src="" alt="Screenshot" id="modalImage">
+    </div>
+  </div>
+
+  <div class="modal" id="videoModal">
+    <div class="modal-content video-modal">
+      <button class="modal-close" id="videoClose" aria-label="Close">×</button>
+      <video src="./assets/vibeguard-demo.mp4" controls id="modalVideo"></video>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" data-i18n="toast.copied">Copied to clipboard</div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
