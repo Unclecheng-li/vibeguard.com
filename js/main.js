@@ -11,8 +11,8 @@
         title1: "Catch what ",
         titleHighlight: "AI missed",
         title2: "in your code",
-        subtitle: "IDE-first security scanner for AI-generated code. Detect hallucinated packages, hardcoded secrets, unsafe configs, and common AI coding mistakes — as you type.",
-        install: "Install VibeGuard",
+        subtitle: "AI Security Platform — Shield code audit + Spear authorized penetration testing. Detect vulnerabilities from AI-generated code to production runtime.",
+        install: "Install DeepSec",
         seeAction: "See it in action",
         highlightRealtime: "Real-time IDE diagnostics",
         highlightLayers: "L1 / L2 / L3 layered detection",
@@ -22,11 +22,11 @@
       trust: { label: "Works where you code", vscode: "VSCode", jetbrains: "JetBrains", node: "Node.js 22 LTS", rust: "Rust LSP", docker: "Docker Ready" },
       stats: { latency: "L1 detection latency", layers: "Detection layers", integrations: "Editor & platform integrations", opensource: "Open source core" },
       problem: {
-        eyebrow: "Why VibeGuard?",
+        eyebrow: "Why DeepSec?",
         title: "AI coding assistants are fast — but they make dangerous mistakes",
-        desc: "VibeGuard catches those mistakes as you type, before they reach production.",
+        desc: "DeepSec Shield catches those mistakes as you type, before they reach production.",
         hallucinatedTitle: "Hallucinated packages",
-        hallucinatedDesc: "AI invents plausible npm, PyPI, Cargo, Go, and Maven package names. VibeGuard verifies them against registries before you install.",
+        hallucinatedDesc: "AI invents plausible npm, PyPI, Cargo, Go, and Maven package names. DeepSec Shield verifies them against registries before you install.",
         secretsTitle: "Hardcoded secrets",
         secretsDesc: "API keys, tokens, and credentials left in source are caught with provider-specific signatures and entropy scoring.",
         configTitle: "Unsafe configurations",
@@ -38,9 +38,9 @@
         eyebrow: "Live Scan",
         title: "Watch it ",
         titleHighlight: "work",
-        desc: "A real VibeGuard CLI scan, replayed line by line.",
-        header: "vibeguard-cli",
-        command: "vibeguard scan src/ --fail-on high",
+        desc: "A real DeepSec CLI scan, replayed line by line.",
+        header: "deepsec-cli",
+        command: "deepsec scan src/ --fail-on high",
         output1: "Scanning 42 files across 3 layers...",
         output2: "L1 complete — 2 secrets, 1 hallucinated package",
         output3: "L2 complete — 1 XSS pattern in renderPreview.ts",
@@ -53,7 +53,7 @@
         eyebrow: "Key Features",
         title: "Security that fits ",
         titleHighlight: "your workflow",
-        desc: "From IDE autocomplete to CI pipelines, VibeGuard layers security checks where AI-generated code actually lives.",
+        desc: "From IDE autocomplete to CI pipelines, DeepSec Shield layers security checks where AI-generated code actually lives.",
         vscodeTitle: "VSCode Extension",
         vscodeDesc: "Real-time diagnostics with a findings sidebar, quick fixes, and edit-time scanning.",
         jetbrainsTitle: "JetBrains Plugin",
@@ -71,10 +71,10 @@
         eyebrow: "Architecture",
         title: "Three layers",
         titleHighlight: " of defense, one smooth experience",
-        desc: "VibeGuard runs fast local checks first, then escalates to deeper static and semantic analysis only when needed.",
+        desc: "DeepSec Shield runs fast local checks first, then escalates to deeper static and semantic analysis only when needed.",
         editor: "Editor / IDE",
         editorSub: "VSCode · JetBrains · Any LSP Client",
-        lsp: "VibeGuard LSP",
+        lsp: "DeepSec LSP",
         lspSub: "Node / Rust",
         layerL1: "L1",
         layerL2: "L2",
@@ -100,10 +100,10 @@
       },
       demo: {
         eyebrow: "Demo",
-        title: "See VibeGuard in ",
+        title: "See DeepSec in ",
         titleHighlight: "your editor",
         titleRest: "",
-        desc: "From the first keystroke to the final commit, VibeGuard keeps unsafe AI-generated code out of production.",
+        desc: "From the first keystroke to the final commit, DeepSec Shield keeps unsafe AI-generated code out of production.",
         videoLabel: "Watch the 14-second CLI demo",
         realtimeTitle: "Real-time diagnostics",
         realtimeDesc: "Issues surface instantly as you edit, with severity indicators and rule IDs.",
@@ -116,7 +116,7 @@
       },
       integrations: {
         eyebrow: "Integrations",
-        title: "Install VibeGuard ",
+        title: "Install DeepSec ",
         titleHighlight: "anywhere",
         titleRest: " you ship code",
         desc: "One scanner, many surfaces. Plug it into your editor, terminal, container pipeline, or GitHub workflow.",
@@ -131,28 +131,28 @@
         jetbrainsLink: "Open in JetBrains Marketplace →",
         cliTitle: "CLI",
         dockerTitle: "Docker",
-        githubLabel: "Add to .github/workflows/vibeguard.yml",
+        githubLabel: "Add to .github/workflows/deepsec.yml",
         copy: "Copy",
         copied: "Copied"
       },
       community: {
         eyebrow: "Community",
         title: "Join the ",
-        titleHighlight: "VibeGuard Community",
+        titleHighlight: "DeepSec Community",
         desc: "Connect with developers, contribute to the project, and get support from the community.",
         chatTitle: "Join Our Chat",
-        chatDesc: "Connect with other VibeGuard users and developers in real-time.",
+        chatDesc: "Connect with other DeepSec users and developers in real-time.",
         chatQrDesc: "Scan the QR code to join the community chat",
         devTitle: "Developer Group",
-        devDesc: "Discuss development, contribute code, and shape the future of VibeGuard.",
+        devDesc: "Discuss development, contribute code, and shape the future of DeepSec.",
         devQrDesc: "Scan the QR code to join the developer group",
-        contributeTitle: "Contribute to VibeGuard",
-        contributeDesc: "Help improve VibeGuard by reporting issues, suggesting features, or submitting pull requests.",
+        contributeTitle: "Contribute to DeepSec",
+        contributeDesc: "Help improve DeepSec by reporting issues, suggesting features, or submitting pull requests.",
         reportIssues: "Report Issues",
         contributeCode: "Contribute Code"
       },
       footer: {
-        brand: "IDE-first security scanner for AI-generated code. Catch what AI missed before it reaches production.",
+        brand: "AI Security Platform — Shield code audit + Spear authorized penetration testing. Catch what AI missed. Penetrate what others can't.",
         product: "Product",
         resources: "Resources",
         community: "Community",
@@ -169,8 +169,8 @@
         issues: "Issues",
         discussions: "Discussions",
         license: "MIT License",
-        bottom1: "© 2026 VibeGuard contributors. MIT License.",
-        bottom2: "Built with care for developers who ship AI-generated code."
+        bottom1: "© 2026 DeepSec contributors. MIT License.",
+        bottom2: "Built with care for developers who ship secure AI-generated code."
       },
       modal: { close: "Close", screenshotAlt: "Screenshot" },
       toast: { copied: "Copied to clipboard", failed: "Copy failed" }
@@ -183,8 +183,8 @@
         title1: "捕捉 ",
         titleHighlight: "AI 遗漏",
         title2: "的代码风险",
-        subtitle: "面向 IDE 的 AI 生成代码安全扫描器。在你输入时即时检测幻觉依赖、硬编码密钥、不安全配置和常见 AI 编码错误。",
-        install: "安装 VibeGuard",
+        subtitle: "AI 安全平台 — Shield 代码审计 + Spear 授权渗透测试。从 AI 生成代码到生产运行时，全面检测漏洞。",
+        install: "安装 DeepSec",
         seeAction: "观看演示",
         highlightRealtime: "实时 IDE 诊断",
         highlightLayers: "L1 / L2 / L3 分层检测",
@@ -194,11 +194,11 @@
       trust: { label: "在你编码的地方工作", vscode: "VSCode", jetbrains: "JetBrains", node: "Node.js 22 LTS", rust: "Rust LSP", docker: "Docker 就绪" },
       stats: { latency: "L1 检测延迟", layers: "检测层级", integrations: "编辑器与平台集成", opensource: "开源核心" },
       problem: {
-        eyebrow: "为什么选择 VibeGuard？",
+        eyebrow: "为什么选择 DeepSec？",
         title: "AI 编程助手很快——但也会犯下危险的错误",
-        desc: "VibeGuard 在你输入时捕获这些错误，避免它们进入生产环境。",
+        desc: "DeepSec Shield 在你输入时捕获这些错误，避免它们进入生产环境。",
         hallucinatedTitle: "幻觉依赖包",
-        hallucinatedDesc: "AI 会编造看似真实的 npm、PyPI、Cargo、Go 和 Maven 包名。VibeGuard 会在你安装前对照注册表验证。",
+        hallucinatedDesc: "AI 会编造看似真实的 npm、PyPI、Cargo、Go 和 Maven 包名。DeepSec Shield 会在你安装前对照注册表验证。",
         secretsTitle: "硬编码密钥",
         secretsDesc: "通过供应商特定签名和熵值评分，捕获源代码中遗留的 API 密钥、令牌和凭证。",
         configTitle: "不安全配置",
@@ -210,9 +210,9 @@
         eyebrow: "实时扫描",
         title: "看它",
         titleHighlight: "运行",
-        desc: "一次真实的 VibeGuard CLI 扫描，逐行回放。",
-        header: "vibeguard-cli",
-        command: "vibeguard scan src/ --fail-on high",
+        desc: "一次真实的 DeepSec CLI 扫描，逐行回放。",
+        header: "deepsec-cli",
+        command: "deepsec scan src/ --fail-on high",
         output1: "正在扫描 3 层中的 42 个文件...",
         output2: "L1 完成 — 2 个密钥，1 个幻觉依赖包",
         output3: "L2 完成 — renderPreview.ts 中存在 1 个 XSS 模式",
@@ -225,7 +225,7 @@
         eyebrow: "核心功能",
         title: "融入",
         titleHighlight: "你的工作流",
-        desc: "从 IDE 自动补全到 CI 流水线，VibeGuard 在 AI 生成代码实际存在的地方分层进行安全检查。",
+        desc: "从 IDE 自动补全到 CI 流水线，DeepSec Shield 在 AI 生成代码实际存在的地方分层进行安全检查。",
         vscodeTitle: "VSCode 扩展",
         vscodeDesc: "实时诊断，附带问题侧边栏、快速修复和编辑时扫描。",
         jetbrainsTitle: "JetBrains 插件",
@@ -243,10 +243,10 @@
         eyebrow: "架构",
         title: "三层防御",
         titleHighlight: "，一种流畅体验",
-        desc: "VibeGuard 首先运行快速的本地检查，仅在需要时升级到更深入的静态和语义分析。",
+        desc: "DeepSec Shield 首先运行快速的本地检查，仅在需要时升级到更深入的静态和语义分析。",
         editor: "编辑器 / IDE",
         editorSub: "VSCode · JetBrains · 任意 LSP 客户端",
-        lsp: "VibeGuard LSP",
+        lsp: "DeepSec LSP",
         lspSub: "Node / Rust",
         layerL1: "L1",
         layerL2: "L2",
@@ -274,8 +274,8 @@
         eyebrow: "演示",
         title: "在",
         titleHighlight: "你的编辑器",
-        titleRest: "中查看 VibeGuard",
-        desc: "从第一次按键到最终提交，VibeGuard 始终阻止不安全的 AI 生成代码进入生产环境。",
+        titleRest: "中查看 DeepSec",
+        desc: "从第一次按键到最终提交，DeepSec Shield 始终阻止不安全的 AI 生成代码进入生产环境。",
         videoLabel: "观看 14 秒 CLI 演示",
         realtimeTitle: "实时诊断",
         realtimeDesc: "编辑时问题立即浮现，带有严重级别指示和规则 ID。",
@@ -290,7 +290,7 @@
         eyebrow: "集成",
         title: "在",
         titleHighlight: "任何",
-        titleRest: "你交付代码的地方安装 VibeGuard",
+        titleRest: "你交付代码的地方安装 DeepSec",
         desc: "一个扫描器，多平台接入。把它插入编辑器、终端、容器流水线或 GitHub 工作流。",
         tabVscode: "VSCode",
         tabJetbrains: "JetBrains",
@@ -303,28 +303,28 @@
         jetbrainsLink: "在 JetBrains Marketplace 中打开 →",
         cliTitle: "CLI",
         dockerTitle: "Docker",
-        githubLabel: "添加到 .github/workflows/vibeguard.yml",
+        githubLabel: "添加到 .github/workflows/deepsec.yml",
         copy: "复制",
         copied: "已复制"
       },
       community: {
         eyebrow: "社区",
         title: "加入",
-        titleHighlight: "VibeGuard 社区",
+        titleHighlight: "DeepSec 社区",
         desc: "与开发者交流、为项目贡献力量，并从社区获得支持。",
         chatTitle: "加入交流群",
-        chatDesc: "与其他 VibeGuard 用户和开发者实时交流。",
+        chatDesc: "与其他 DeepSec 用户和开发者实时交流。",
         chatQrDesc: "扫描二维码加入社区交流群",
         devTitle: "开发者群组",
-        devDesc: "讨论开发、贡献代码，共同塑造 VibeGuard 的未来。",
+        devDesc: "讨论开发、贡献代码，共同塑造 DeepSec 的未来。",
         devQrDesc: "扫描二维码加入开发者群组",
-        contributeTitle: "为 VibeGuard 做贡献",
-        contributeDesc: "通过报告问题、提出功能建议或提交 Pull Request 来帮助改进 VibeGuard。",
+        contributeTitle: "为 DeepSec 做贡献",
+        contributeDesc: "通过报告问题、提出功能建议或提交 Pull Request 来帮助改进 DeepSec。",
         reportIssues: "报告问题",
         contributeCode: "贡献代码"
       },
       footer: {
-        brand: "面向 IDE 的 AI 生成代码安全扫描器。在风险进入生产环境之前，捕捉 AI 遗漏的问题。",
+        brand: "AI 安全平台 — Shield 代码审计 + Spear 授权渗透测试。捕捉 AI 遗漏的问题。渗透他人无法渗透的目标。",
         product: "产品",
         resources: "资源",
         community: "社区",
@@ -341,8 +341,8 @@
         issues: "Issues",
         discussions: "Discussions",
         license: "MIT 许可证",
-        bottom1: "© 2026 VibeGuard 贡献者。MIT 许可证。",
-        bottom2: "为交付 AI 生成代码的开发者精心打造。"
+        bottom1: "© 2026 DeepSec 贡献者。MIT 许可证。",
+        bottom2: "为交付安全 AI 生成代码的开发者精心打造。"
       },
       modal: { close: "关闭", screenshotAlt: "截图" },
       toast: { copied: "已复制到剪贴板", failed: "复制失败" }
@@ -369,10 +369,10 @@
     return "en";
   }
 
-  let currentLang = localStorage.getItem("vibeguard-lang");
+  let currentLang = localStorage.getItem("deepsec-lang");
   if (!currentLang || !supportedLangs.includes(currentLang)) {
     currentLang = detectLang();
-    localStorage.setItem("vibeguard-lang", currentLang);
+    localStorage.setItem("deepsec-lang", currentLang);
   }
 
   function getTranslation(key) {
@@ -431,7 +431,7 @@
   function setLanguage(lang) {
     if (!supportedLangs.includes(lang)) return;
     currentLang = lang;
-    localStorage.setItem("vibeguard-lang", lang);
+    localStorage.setItem("deepsec-lang", lang);
     translatePage();
   }
 

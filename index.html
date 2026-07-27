@@ -3,581 +3,787 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="VibeGuard — IDE-first security scanner for AI-generated code. Catch hallucinated packages, hardcoded secrets, unsafe configs, and common AI coding mistakes in real time.">
-  <meta name="theme-color" content="#0B1120">
-  <title>VibeGuard — IDE-first security scanner for AI-generated code</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/VibeGuardIcon.svg">
+  <meta name="description" content="DeepSec — AI Security Platform. Shield code audit + Spear authorized penetration testing. Catch what AI missed. Penetrate what others can't.">
+  <meta name="theme-color" content="#020204">
+  <title>DeepSec — AI Security Platform | Shield + Spear</title>
+  <link rel="icon" type="image/png" href="./assets/DeepSecIcon.png">
+
+  <!-- Google Fonts: Inter, JetBrains Mono, Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6.4 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
-  <!-- Noise overlay -->
-  <div class="noise-overlay"></div>
 
-  <!-- Navbar -->
-  <header class="navbar" id="navbar">
-    <nav class="container nav-container">
-      <a href="#hero" class="logo">
-        <div class="logo-icon">
-          <img src="./assets/VibeGuardIcon.svg" alt="" width="24" height="24">
-        </div>
-        <span class="logo-text">VibeGuard</span>
+  <!-- ============ Custom Cursor ============ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- ============ Overlay Effects ============ -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============ Scroll Progress ============ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============ WebGL Background ============ -->
+  <canvas id="webglCanvas" aria-hidden="true"></canvas>
+
+  <!-- ============ Top Bar (Marquee) ============ -->
+  <div class="top-bar">
+    <div class="top-bar-marquee">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="fa-solid fa-shield-halved"></i> SHIELD://CODE_AUDIT</span>
+        <span class="marquee-item"><i class="fa-solid fa-crosshairs"></i> SPEAR://AUTHORIZED_PENTEST</span>
+        <span class="marquee-item"><i class="fa-solid fa-bolt"></i> L1://HEURISTIC</span>
+        <span class="marquee-item"><i class="fa-solid fa-code-branch"></i> L2://AST_SAST</span>
+        <span class="marquee-item"><i class="fa-solid fa-brain"></i> L3://SEMANTIC</span>
+        <span class="marquee-item"><i class="fa-solid fa-eye"></i> HALLUCINATION_DETECTION</span>
+        <span class="marquee-item"><i class="fa-solid fa-box-open"></i> 5_REGISTRIES</span>
+        <span class="marquee-item"><i class="fa-solid fa-layer-group"></i> 40+_SKILLS</span>
+        <span class="marquee-item"><i class="fa-solid fa-plug"></i> VSCODE+JETBRAINS</span>
+        <span class="marquee-item"><i class="fa-solid fa-terminal"></i> TUI_WORKBENCH</span>
+        <span class="marquee-item"><i class="fa-solid fa-lock-open"></i> 100%_OPEN_SOURCE</span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i> SHIELD://CODE_AUDIT</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-crosshairs"></i> SPEAR://AUTHORIZED_PENTEST</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-bolt"></i> L1://HEURISTIC</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-code-branch"></i> L2://AST_SAST</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-brain"></i> L3://SEMANTIC</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-eye"></i> HALLUCINATION_DETECTION</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-box-open"></i> 5_REGISTRIES</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-layer-group"></i> 40+_SKILLS</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-plug"></i> VSCODE+JETBRAINS</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-terminal"></i> TUI_WORKBENCH</span>
+        <span class="marquee-item" aria-hidden="true"><i class="fa-solid fa-lock-open"></i> 100%_OPEN_SOURCE</span>
+      </div>
+    </div>
+    <div class="top-bar-status">
+      <span class="status-dot"></span>
+      <span data-i18n="topbar.status">SYSTEM ONLINE</span>
+    </div>
+  </div>
+
+  <!-- ============ Header / Nav ============ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="container nav-wrap">
+      <a href="#hero" class="nav-logo">
+        <img src="./assets/DeepSecIcon.png" alt="DeepSec Logo" width="34" height="34">
+        <span class="logo-text">Deep<span class="text-accent">Sec</span></span>
       </a>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#problem" data-i18n="nav.why">Why</a>
-        <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
-        <a href="#demo" data-i18n="nav.demo">Demo</a>
-        <a href="#integrations" data-i18n="nav.integrations">Integrations</a>
-        <a href="#community" data-i18n="nav.community">Community</a>
-      </div>
+      <ul class="nav-menu d-none d-lg-flex">
+        <li><a href="#demo" data-i18n="nav.demo">Demo</a></li>
+        <li><a href="#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="#quickstart" data-i18n="nav.quickstart">Quick Start</a></li>
+        <li><a href="#architecture" data-i18n="nav.architecture">Architecture</a></li>
+        <li><a href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a></li>
+        <li><a href="#community" data-i18n="nav.community">Community</a></li>
+      </ul>
 
       <div class="nav-actions">
-        <a href="https://github.com/Unclecheng-li/VibeGuard" target="_blank" rel="noopener" class="github-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          <span data-i18n="navActions.star">Star</span>
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">中文</button>
+        <a href="https://github.com/Unclecheng-li/DeepSec" target="_blank" rel="noopener" class="nav-github d-none d-md-inline-flex">
+          <i class="fa-brands fa-github"></i>
+          <span data-i18n="nav.star">Star</span>
         </a>
-        <a href="#integrations" class="cta-btn hidden-sm" data-i18n="navActions.getStarted">Get Started</a>
-        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">中文</button>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-          <span></span>
-          <span></span>
-          <span></span>
+        <a href="#cta" class="btn-install d-none d-md-inline-flex">
+          <i class="fa-solid fa-download"></i>
+          <span data-i18n="nav.install">Install</span>
+        </a>
+        <button class="mobile-toggle d-lg-none" id="mobileToggle" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#problem" data-i18n="nav.why">Why</a>
-      <a href="#features" data-i18n="nav.features">Features</a>
-      <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
       <a href="#demo" data-i18n="nav.demo">Demo</a>
-      <a href="#integrations" data-i18n="nav.integrations">Integrations</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#quickstart" data-i18n="nav.quickstart">Quick Start</a>
+      <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+      <a href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
       <a href="#community" data-i18n="nav.community">Community</a>
-      <button class="lang-toggle-mobile" id="langToggleMobile">中文</button>
-      <a href="#integrations" class="mobile-cta" data-i18n="navActions.getStarted">Get Started</a>
+      <a href="https://github.com/Unclecheng-li/DeepSec" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+      <a href="#cta" class="mobile-install"><i class="fa-solid fa-download"></i> <span data-i18n="nav.install">Install</span></a>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- ============ Hero Section ============ -->
     <section id="hero" class="hero">
-      <div class="hero-glow"></div>
-      <div class="hero-grid"></div>
-      <div class="hero-particles"></div>
-      <div class="container hero-content">
-        <div class="badge">
-          <span class="pulse-dot"></span>
-          <span data-i18n="hero.badge">Open source on GitHub</span>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Left: copy -->
+          <div class="col-lg-6">
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero.badge">OPEN SOURCE // MIT LICENSE</span>
+            </div>
+            <h1 class="hero-title">
+              <span data-i18n="hero.title1">Catch what</span>
+              <span class="title-accent glitch" data-text="AI missed" data-i18n="hero.title2">AI missed</span><br>
+              <span class="title-dim" data-i18n="hero.title3">in your code</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">AI Security Platform — Shield code audit + Spear authorized penetration testing</p>
+            <p class="hero-slogan"><span class="prompt-prefix">&gt;_</span> <span data-i18n="hero.slogan">Catch what AI missed. Penetrate what others can't.</span></p>
+
+            <div class="hero-buttons">
+              <a href="#cta" class="btn-cyber">
+                <i class="fa-solid fa-terminal"></i>
+                <span data-i18n="hero.install">Install DeepSec</span>
+              </a>
+              <a href="https://github.com/Unclecheng-li/DeepSec" target="_blank" rel="noopener" class="btn-ghost">
+                <i class="fa-brands fa-github"></i>
+                <span data-i18n="hero.github">View on GitHub</span>
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hstat">
+                <div class="hstat-num" data-count="3">0</div>
+                <div class="hstat-label" data-i18n="hero.stat1">Detection Layers</div>
+              </div>
+              <div class="hstat">
+                <div class="hstat-num" data-count="40" data-suffix="+">0</div>
+                <div class="hstat-label" data-i18n="hero.stat2">Security Skills</div>
+              </div>
+              <div class="hstat">
+                <div class="hstat-num" data-count="5">0</div>
+                <div class="hstat-label" data-i18n="hero.stat3">Platforms</div>
+              </div>
+              <div class="hstat">
+                <div class="hstat-num" data-count="100" data-suffix="%">0</div>
+                <div class="hstat-label" data-i18n="hero.stat4">Open Source</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: terminal -->
+          <div class="col-lg-6">
+            <div class="terminal-window hero-terminal">
+              <div class="terminal-header">
+                <div class="t-dots">
+                  <span class="t-dot dot-a"></span>
+                  <span class="t-dot dot-b"></span>
+                  <span class="t-dot dot-c"></span>
+                </div>
+                <span class="t-title">deepsec@localhost: ~/project</span>
+                <span class="t-live"><span class="status-dot"></span>LIVE</span>
+              </div>
+              <div class="terminal-body" id="heroTerminal">
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">pip install deepsec</span></div>
+                <div class="t-line"><span class="t-ok">[OK]</span> <span class="t-dim">deepsec 2.4.1 installed</span></div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">deepsec shield scan . --fail-on high</span></div>
+                <div class="t-line"><span class="t-tag">[SHIELD]</span> L1 heuristic scan ......... <span class="t-dim">12 findings (0.04s)</span></div>
+                <div class="t-line"><span class="t-tag">[SHIELD]</span> L2 AST/SAST analysis ...... <span class="t-dim">4 findings (1.8s)</span></div>
+                <div class="t-line"><span class="t-tag">[SHIELD]</span> L3 semantic audit ......... <span class="t-dim">2 findings (4.2s)</span></div>
+                <div class="t-line"><span class="t-crit">[CRITICAL]</span> hardcoded secret <span class="t-dim">src/config.ts:12</span></div>
+                <div class="t-line"><span class="t-high">[HIGH]</span> SQL injection <span class="t-dim">api/query.py:87</span></div>
+                <div class="t-line"><span class="t-ok">[OK]</span> Scan complete — exit code 1 <span class="t-dim">(--fail-on high)</span></div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">deepsec spear run --target example.com --authorized</span></div>
+                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Phase 1/4 Recon ............ <span class="t-dim">done</span></div>
+                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Phase 2/4 Fingerprint ...... <span class="t-dim">done</span></div>
+                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Phase 3/4 Exploit .......... <span class="t-dim">5 vulns confirmed</span></div>
+                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Phase 4/4 Report ........... <span class="t-dim">spear-report.md</span></div>
+                <div class="t-line"><span class="t-ok">[OK]</span> Penetration test complete — <span class="t-accent">5 confirmed vulnerabilities</span></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <h1 class="hero-title">
-          <span data-i18n="hero.title1">Catch what </span><span class="text-gradient" data-i18n="hero.titleHighlight">AI missed</span><br>
-          <span class="text-ink" data-i18n="hero.title2">in your code</span>
-        </h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">
-          IDE-first security scanner for AI-generated code. Detect hallucinated packages,
-          hardcoded secrets, unsafe configs, and common AI coding mistakes — as you type.
-        </p>
-        <div class="hero-buttons">
-          <a href="#integrations" class="btn btn-primary">
-            <span data-i18n="hero.install">Install VibeGuard</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span data-i18n="hero.scroll">SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+    <!-- ============ Demo Video Section ============ -->
+    <section id="demo" class="section demo-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="demo.eyebrow">// LIVE_DEMO</span>
+          <h2 class="section-title">
+            <span data-i18n="demo.title1">TUI workbench</span>
+            <span class="title-accent" data-i18n="demo.title2">in action</span>
+          </h2>
+          <p class="section-desc" data-i18n="demo.desc">Watch the DeepSec TUI terminal workbench — Shield scan, Spear penetration, live animations, all inside your terminal.</p>
+        </div>
+        <div class="video-wrapper" data-aos="zoom-in">
+          <div class="video-frame">
+            <div class="video-frame-header">
+              <div class="terminal-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="video-frame-title">deepsec-tui.mp4</span>
+              <span class="video-frame-tag" data-i18n="demo.tag">REC ●</span>
+            </div>
+            <video controls preload="metadata" poster="./assets/DeepSecIcon.png" class="demo-video">
+              <source src="./assets/deepsec-tui.mp4" type="video/mp4">
+              <span data-i18n="demo.nosupport">Your browser does not support HTML5 video.</span>
+            </video>
+          </div>
+          <div class="video-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ Features Section ============ -->
+    <section id="features" class="section features-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="features.eyebrow">// CORE_MODULES</span>
+          <h2 class="section-title">
+            <span data-i18n="features.title1">Dual-engine</span>
+            <span class="title-accent" data-i18n="features.title2">security arsenal</span>
+          </h2>
+          <p class="section-desc" data-i18n="features.desc">Shield defends your codebase. Spear breaks it (with permission). Together they close the loop on AI-era application security.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- 01 Shield -->
+          <div class="col-md-6 col-lg-4">
+            <div class="holo-card">
+              <span class="card-num">01</span>
+              <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3 class="card-title" data-i18n="features.f1t">Shield 3-Layer Code Audit</h3>
+              <p class="card-desc" data-i18n="features.f1d">L1 heuristic pattern matching, L2 Tree-sitter AST/SAST analysis, and L3 LLM-powered semantic audit — escalating depth, millisecond to seconds.</p>
+              <div class="card-tags">
+                <span>L1 &lt;50ms</span><span>L2 AST</span><span>L3 LLM</span>
+              </div>
+            </div>
+          </div>
+          <!-- 02 Spear -->
+          <div class="col-md-6 col-lg-4">
+            <div class="holo-card">
+              <span class="card-num">02</span>
+              <div class="card-icon purple"><i class="fa-solid fa-crosshairs"></i></div>
+              <h3 class="card-title" data-i18n="features.f2t">Spear Authorized Pentest Engine</h3>
+              <p class="card-desc" data-i18n="features.f2d">Recon, fingerprinting, exploitation and reporting — an autonomous penetration pipeline gated behind explicit signed authorization.</p>
+              <div class="card-tags">
+                <span>Recon</span><span>Exploit</span><span>Report</span>
+              </div>
+            </div>
+          </div>
+          <!-- 03 Hallucination -->
+          <div class="col-md-6 col-lg-4">
+            <div class="holo-card">
+              <span class="card-num">03</span>
+              <div class="card-icon green"><i class="fa-solid fa-eye"></i></div>
+              <h3 class="card-title" data-i18n="features.f3t">AI Hallucination Detection</h3>
+              <p class="card-desc" data-i18n="features.f3d">Verifies every AI-suggested package against npm, PyPI, Cargo, Go and Maven registries before slopsquatting malware reaches your supply chain.</p>
+              <div class="card-tags">
+                <span>npm</span><span>PyPI</span><span>Cargo</span><span>Go</span><span>Maven</span>
+              </div>
+            </div>
+          </div>
+          <!-- 04 IDE -->
+          <div class="col-md-6 col-lg-4">
+            <div class="holo-card">
+              <span class="card-num">04</span>
+              <div class="card-icon"><i class="fa-solid fa-plug"></i></div>
+              <h3 class="card-title" data-i18n="features.f4t">Multi-Platform IDE Integration</h3>
+              <p class="card-desc" data-i18n="features.f4d">Real-time diagnostics, hover explanations and one-click quick fixes in VSCode and JetBrains IDEs via a bundled Rust LSP server.</p>
+              <div class="card-tags">
+                <span>VSCode</span><span>JetBrains</span><span>LSP</span>
+              </div>
+            </div>
+          </div>
+          <!-- 05 TUI -->
+          <div class="col-md-6 col-lg-4">
+            <div class="holo-card">
+              <span class="card-num">05</span>
+              <div class="card-icon purple"><i class="fa-solid fa-terminal"></i></div>
+              <h3 class="card-title" data-i18n="features.f5t">TUI Terminal Workbench</h3>
+              <p class="card-desc" data-i18n="features.f5d">A full keyboard-driven terminal UI for triaging findings, launching Spear phases and reviewing diffs — without leaving your shell.</p>
+              <div class="card-tags">
+                <span>Triage</span><span>Diffs</span><span>Hotkeys</span>
+              </div>
+            </div>
+          </div>
+          <!-- 06 Dashboard -->
+          <div class="col-md-6 col-lg-4">
+            <div class="holo-card">
+              <span class="card-num">06</span>
+              <div class="card-icon green"><i class="fa-solid fa-chart-line"></i></div>
+              <h3 class="card-title" data-i18n="features.f6t">Enterprise Dashboard &amp; Compliance</h3>
+              <p class="card-desc" data-i18n="features.f6d">Deployable team dashboard with developer risk trends, audit logs and exportable compliance evidence for SOC 2 / ISO 27001.</p>
+              <div class="card-tags">
+                <span>SOC 2</span><span>ISO 27001</span><span>Audit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Quick Start Section ============ -->
+    <section id="quickstart" class="section quickstart-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="qs.eyebrow">// QUICK_START</span>
+          <h2 class="section-title">
+            <span data-i18n="qs.title1">Zero to secured in</span>
+            <span class="title-accent" data-i18n="qs.title2">four steps</span>
+          </h2>
+          <p class="section-desc" data-i18n="qs.desc">Install, configure, scan, fix. DeepSec fits into your existing workflow in under two minutes.</p>
+        </div>
+
+        <div class="row g-5 align-items-start">
+          <!-- Timeline -->
+          <div class="col-lg-5">
+            <div class="timeline">
+              <div class="timeline-step">
+                <div class="step-node">01</div>
+                <div class="step-body">
+                  <h4 data-i18n="qs.s1t">Install</h4>
+                  <p data-i18n="qs.s1d">One pip package. No daemon, no agent.</p>
+                  <div class="cmd-chip" data-copy="pip install deepsec"><code>pip install deepsec</code><i class="fa-regular fa-copy"></i></div>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-node">02</div>
+                <div class="step-body">
+                  <h4 data-i18n="qs.s2t">Configure</h4>
+                  <p data-i18n="qs.s2d">Pick your LLM provider and severity policy.</p>
+                  <div class="cmd-chip" data-copy="deepsec init --provider openai"><code>deepsec init --provider openai</code><i class="fa-regular fa-copy"></i></div>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-node">03</div>
+                <div class="step-body">
+                  <h4 data-i18n="qs.s3t">Scan</h4>
+                  <p data-i18n="qs.s3d">Audit the whole repo; fail CI on high severity.</p>
+                  <div class="cmd-chip" data-copy="deepsec shield scan . --fail-on high"><code>deepsec shield scan . --fail-on high</code><i class="fa-regular fa-copy"></i></div>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-node">04</div>
+                <div class="step-body">
+                  <h4 data-i18n="qs.s4t">Fix</h4>
+                  <p data-i18n="qs.s4d">Apply safe mechanical fixes and verify with Spear.</p>
+                  <div class="cmd-chip" data-copy="deepsec shield fix --auto"><code>deepsec shield fix --auto</code><i class="fa-regular fa-copy"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full workflow terminal -->
+          <div class="col-lg-7">
+            <div class="terminal-window">
+              <div class="terminal-header">
+                <div class="t-dots">
+                  <span class="t-dot dot-a"></span>
+                  <span class="t-dot dot-b"></span>
+                  <span class="t-dot dot-c"></span>
+                </div>
+                <span class="t-title">deepsec — full workflow</span>
+                <span class="t-live"><span class="status-dot"></span>DEMO</span>
+              </div>
+              <div class="terminal-body">
+                <div class="t-line"><span class="t-comment"># 1. Install DeepSec</span></div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">pip install deepsec</span></div>
+                <div class="t-line"><span class="t-ok">[OK]</span> <span class="t-dim">Successfully installed deepsec-2.4.1</span></div>
+                <div class="t-line">&nbsp;</div>
+                <div class="t-line"><span class="t-comment"># 2. Initialize config + LLM provider</span></div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">deepsec init --provider openai</span></div>
+                <div class="t-line"><span class="t-ok">[OK]</span> <span class="t-dim">.deepsec/config.toml created — provider: openai, policy: fail-on=high</span></div>
+                <div class="t-line">&nbsp;</div>
+                <div class="t-line"><span class="t-comment"># 3. Run Shield audit (L1 → L2 → L3)</span></div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">deepsec shield scan . --fail-on high</span></div>
+                <div class="t-line"><span class="t-tag">[SHIELD]</span> L1 <span class="t-dim">heuristics</span> → 12 findings <span class="t-dim">(0.04s)</span></div>
+                <div class="t-line"><span class="t-tag">[SHIELD]</span> L2 <span class="t-dim">AST/SAST</span> → 4 findings <span class="t-dim">(1.8s)</span></div>
+                <div class="t-line"><span class="t-tag">[SHIELD]</span> L3 <span class="t-dim">semantic</span> → 2 findings <span class="t-dim">(4.2s)</span></div>
+                <div class="t-line"><span class="t-high">[HIGH]</span> hallucinated package <span class="t-dim">"react-virtualized-auto-sizer"</span></div>
+                <div class="t-line">&nbsp;</div>
+                <div class="t-line"><span class="t-comment"># 4. Auto-fix, then verify exploitability with Spear</span></div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">deepsec shield fix --auto</span></div>
+                <div class="t-line"><span class="t-ok">[OK]</span> <span class="t-dim">9 fixes applied, 3 need review (open TUI: deepsec tui)</span></div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">deepsec spear run --target example.com --authorized</span></div>
+                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Recon → Fingerprint → Exploit → Report</div>
+                <div class="t-line"><span class="t-ok">[OK]</span> <span class="t-accent">0 exploitable paths remain — attack surface clean</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ Workflow / Architecture Section ============ -->
+    <section id="architecture" class="section arch-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="arch.eyebrow">// ARCHITECTURE</span>
+          <h2 class="section-title">
+            <span class="title-accent" data-i18n="arch.title1">Shield</span>
+            <span data-i18n="arch.title2">defends.</span>
+            <span class="title-accent-purple" data-i18n="arch.title3">Spear</span>
+            <span data-i18n="arch.title4">penetrates.</span>
+          </h2>
+          <p class="section-desc" data-i18n="arch.desc">A closed-loop workflow: Shield audits code in depth, Spear validates real-world exploitability — every finding flows into one report.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Shield pipeline -->
+          <div class="col-lg-6">
+            <div class="arch-panel shield-panel">
+              <div class="arch-panel-head">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>SHIELD <span class="panel-sub" data-i18n="arch.shieldSub">// Defense in Depth</span></h3>
+              </div>
+              <div class="flow">
+                <div class="flow-node" id="shieldN1">
+                  <div class="node-badge badge-blue">L1</div>
+                  <div class="node-body">
+                    <strong data-i18n="arch.l1t">Heuristic Sweep</strong>
+                    <span data-i18n="arch.l1d">Secrets, hallucinated packages, unsafe configs, 31 AI error patterns</span>
+                  </div>
+                  <span class="node-speed">&lt; 50ms</span>
+                </div>
+                <svg class="flow-line" viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M20 0 V60" class="flow-path"/>
+                  <path d="M20 0 V60" class="flow-pulse"/>
+                </svg>
+                <div class="flow-node" id="shieldN2">
+                  <div class="node-badge badge-cyan">L2</div>
+                  <div class="node-body">
+                    <strong data-i18n="arch.l2t">AST / SAST Analysis</strong>
+                    <span data-i18n="arch.l2d">Tree-sitter WASM: injection, XSS, SSRF, traversal, deserialization</span>
+                  </div>
+                  <span class="node-speed">&lt; 2s</span>
+                </div>
+                <svg class="flow-line" viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M20 0 V60" class="flow-path"/>
+                  <path d="M20 0 V60" class="flow-pulse"/>
+                </svg>
+                <div class="flow-node" id="shieldN3">
+                  <div class="node-badge badge-purple">L3</div>
+                  <div class="node-body">
+                    <strong data-i18n="arch.l3t">Semantic Audit</strong>
+                    <span data-i18n="arch.l3d">LLM-assisted: missing auth, rate limits, validation gaps</span>
+                  </div>
+                  <span class="node-speed">&lt; 5s</span>
+                </div>
+                <svg class="flow-line" viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M20 0 V60" class="flow-path"/>
+                  <path d="M20 0 V60" class="flow-pulse"/>
+                </svg>
+                <div class="flow-outcome">
+                  <i class="fa-solid fa-file-shield"></i>
+                  <span data-i18n="arch.shieldOut">findings.db · SARIF · IDE diagnostics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spear pipeline -->
+          <div class="col-lg-6">
+            <div class="arch-panel spear-panel">
+              <div class="arch-panel-head purple">
+                <i class="fa-solid fa-crosshairs"></i>
+                <h3>SPEAR <span class="panel-sub" data-i18n="arch.spearSub">// Authorized Offense</span></h3>
+              </div>
+              <div class="flow">
+                <div class="flow-node">
+                  <div class="node-badge badge-blue">01</div>
+                  <div class="node-body">
+                    <strong data-i18n="arch.p1t">Recon</strong>
+                    <span data-i18n="arch.p1d">Subdomain enum, port scan, tech fingerprinting, OSINT</span>
+                  </div>
+                  <span class="node-speed">auto</span>
+                </div>
+                <svg class="flow-line" viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M20 0 V60" class="flow-path purple"/>
+                  <path d="M20 0 V60" class="flow-pulse purple"/>
+                </svg>
+                <div class="flow-node">
+                  <div class="node-badge badge-cyan">02</div>
+                  <div class="node-body">
+                    <strong data-i18n="arch.p2t">Fingerprint</strong>
+                    <span data-i18n="arch.p2d">Service & framework mapping, attack-surface graph</span>
+                  </div>
+                  <span class="node-speed">auto</span>
+                </div>
+                <svg class="flow-line" viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M20 0 V60" class="flow-path purple"/>
+                  <path d="M20 0 V60" class="flow-pulse purple"/>
+                </svg>
+                <div class="flow-node">
+                  <div class="node-badge badge-purple">03</div>
+                  <div class="node-body">
+                    <strong data-i18n="arch.p3t">Exploit</strong>
+                    <span data-i18n="arch.p3d">40+ skill modules: web, API, auth, cloud — proof-of-concept validation</span>
+                  </div>
+                  <span class="node-speed">gated</span>
+                </div>
+                <svg class="flow-line" viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M20 0 V60" class="flow-path purple"/>
+                  <path d="M20 0 V60" class="flow-pulse purple"/>
+                </svg>
+                <div class="flow-node">
+                  <div class="node-badge badge-green">04</div>
+                  <div class="node-body">
+                    <strong data-i18n="arch.p4t">Report</strong>
+                    <span data-i18n="arch.p4d">Evidence chain, CVSS scoring, remediation playbook</span>
+                  </div>
+                  <span class="node-speed">auto</span>
+                </div>
+                <div class="flow-outcome purple">
+                  <i class="fa-solid fa-file-signature"></i>
+                  <span data-i18n="arch.spearOut">signed authorization required before launch</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ecosystem Section ============ -->
+    <section id="ecosystem" class="section eco-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="eco.eyebrow">// ECOSYSTEM</span>
+          <h2 class="section-title">
+            <span data-i18n="eco.title1">One platform,</span>
+            <span class="title-accent" data-i18n="eco.title2">every surface</span>
+          </h2>
+          <p class="section-desc" data-i18n="eco.desc">DeepSec meets you where you work — editors, terminals, CI pipelines — and plugs into the LLM providers you already use.</p>
+        </div>
+
+        <div class="eco-stats">
+          <div class="eco-stat">
+            <div class="eco-num" data-count="3">0</div>
+            <div class="eco-label" data-i18n="eco.s1">Detection Layers</div>
+          </div>
+          <div class="eco-stat">
+            <div class="eco-num" data-count="5">0</div>
+            <div class="eco-label" data-i18n="eco.s2">Platforms</div>
+          </div>
+          <div class="eco-stat">
+            <div class="eco-num" data-count="40" data-suffix="+">0</div>
+            <div class="eco-label" data-i18n="eco.s3">Pentest Skills</div>
+          </div>
+          <div class="eco-stat">
+            <div class="eco-num" data-count="5">0</div>
+            <div class="eco-label" data-i18n="eco.s4">Package Registries</div>
+          </div>
+          <div class="eco-stat">
+            <div class="eco-num" data-count="100" data-suffix="%">0</div>
+            <div class="eco-label" data-i18n="eco.s5">Open Source</div>
+          </div>
+        </div>
+
+        <div class="eco-groups">
+          <div class="eco-group">
+            <h4 data-i18n="eco.llmTitle">Supported LLM Providers</h4>
+            <div class="tag-cloud">
+              <span class="tag"><i class="fa-solid fa-circle-nodes"></i> OpenAI</span>
+              <span class="tag"><i class="fa-solid fa-circle-nodes"></i> Anthropic Claude</span>
+              <span class="tag"><i class="fa-solid fa-circle-nodes"></i> DeepSeek</span>
+              <span class="tag"><i class="fa-solid fa-circle-nodes"></i> Qwen</span>
+              <span class="tag"><i class="fa-solid fa-circle-nodes"></i> Moonshot Kimi</span>
+              <span class="tag"><i class="fa-solid fa-circle-nodes"></i> Zhipu GLM</span>
+              <span class="tag"><i class="fa-solid fa-circle-nodes"></i> Azure OpenAI</span>
+              <span class="tag"><i class="fa-solid fa-circle-nodes"></i> Ollama (Local)</span>
+            </div>
+          </div>
+          <div class="eco-group">
+            <h4 data-i18n="eco.platformTitle">Runs On</h4>
+            <div class="tag-cloud">
+              <span class="tag cyan"><i class="fa-solid fa-code"></i> VSCode</span>
+              <span class="tag cyan"><i class="fa-solid fa-cube"></i> JetBrains</span>
+              <span class="tag cyan"><i class="fa-solid fa-terminal"></i> CLI / TUI</span>
+              <span class="tag cyan"><i class="fa-brands fa-docker"></i> Docker</span>
+              <span class="tag cyan"><i class="fa-brands fa-github"></i> GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ CTA Section ============ -->
+    <section id="cta" class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <span class="eyebrow" data-i18n="cta.eyebrow">// INIT_SEQUENCE</span>
+          <h2 class="cta-title">
+            <span data-i18n="cta.title1">Ready to catch what</span>
+            <span class="title-accent glitch" data-text="AI missed" data-i18n="cta.title2">AI missed</span><span data-i18n="cta.title3">?</span>
+          </h2>
+          <p class="cta-desc" data-i18n="cta.desc">One command. Full-stack AI security. Catch what AI missed. Penetrate what others can't.</p>
+          <div class="cta-command">
+            <span class="t-prompt">$</span>
+            <code>pip install deepsec</code>
+            <button class="copy-btn" data-copy="pip install deepsec" aria-label="Copy command">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+          <div class="cta-buttons">
+            <a href="https://github.com/Unclecheng-li/DeepSec" target="_blank" rel="noopener" class="btn-cyber">
+              <i class="fa-brands fa-github"></i>
+              <span data-i18n="cta.star">Star on GitHub</span>
+            </a>
+            <a href="#quickstart" class="btn-ghost">
+              <i class="fa-solid fa-book-open"></i>
+              <span data-i18n="cta.docs">Read the Docs</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GitHub Stats Section ============ -->
+    <section id="stats" class="section stats-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="stats.eyebrow">// OPEN_SOURCE</span>
+          <h2 class="section-title">
+            <span data-i18n="stats.title1">Live from</span>
+            <span class="title-accent" data-i18n="stats.title2">GitHub</span>
+          </h2>
+          <p class="section-desc" data-i18n="stats.desc">Real-time repository signals from Unclecheng-li/DeepSec.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-6 col-lg-3">
+            <div class="gh-card">
+              <i class="fa-solid fa-star"></i>
+              <div class="gh-num" id="ghStars">—</div>
+              <div class="gh-label" data-i18n="stats.stars">Stars</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="gh-card">
+              <i class="fa-solid fa-code-fork"></i>
+              <div class="gh-num" id="ghForks">—</div>
+              <div class="gh-label" data-i18n="stats.forks">Forks</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="gh-card">
+              <i class="fa-solid fa-eye"></i>
+              <div class="gh-num" id="ghWatchers">—</div>
+              <div class="gh-label" data-i18n="stats.watchers">Watchers</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="gh-card">
+              <i class="fa-solid fa-circle-dot"></i>
+              <div class="gh-num" id="ghIssues">—</div>
+              <div class="gh-label" data-i18n="stats.issues">Open Issues</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Community Section ============ -->
+    <section id="community" class="section community-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="community.eyebrow">// COMMUNITY</span>
+          <h2 class="section-title">
+            <span data-i18n="community.title1">Join the</span>
+            <span class="title-accent" data-i18n="community.title2">DeepSec network</span>
+          </h2>
+          <p class="section-desc" data-i18n="community.desc">Scan a QR code to enter the community chat or the developer group — report issues, swap payloads, shape the roadmap.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="qr-card">
+              <div class="qr-frame">
+                <img src="./assets/社区交流群.jpg" alt="DeepSec Community Chat QR Code" loading="lazy">
+                <div class="qr-scanline" aria-hidden="true"></div>
+              </div>
+              <h3 data-i18n="community.chatTitle">Community Chat</h3>
+              <p data-i18n="community.chatDesc">Connect with DeepSec users, get support and share findings in real time.</p>
+              <span class="qr-hint" data-i18n="community.chatHint">SCAN TO JOIN // 社区交流群</span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-5">
+            <div class="qr-card">
+              <div class="qr-frame">
+                <img src="./assets/开发者群聊.png" alt="DeepSec Developer Group QR Code" loading="lazy">
+                <div class="qr-scanline" aria-hidden="true"></div>
+              </div>
+              <h3 data-i18n="community.devTitle">Developer Group</h3>
+              <p data-i18n="community.devDesc">Discuss internals, contribute code and build Shield rules &amp; Spear skills together.</p>
+              <span class="qr-hint" data-i18n="community.devHint">SCAN TO JOIN // 开发者群聊</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="community-links">
+          <a href="https://github.com/Unclecheng-li/DeepSec/issues" target="_blank" rel="noopener" class="btn-ghost">
+            <i class="fa-solid fa-bug"></i> <span data-i18n="community.issues">Report Issues</span>
           </a>
-          <a href="#demo" class="btn btn-secondary" data-i18n="hero.seeAction">See it in action</a>
-        </div>
-        <div class="hero-highlights">
-          <div class="highlight-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span data-i18n="hero.highlightRealtime">Real-time IDE diagnostics</span>
-          </div>
-          <div class="highlight-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span data-i18n="hero.highlightLayers">L1 / L2 / L3 layered detection</span>
-          </div>
-          <div class="highlight-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <span data-i18n="hero.highlightPlatforms">VSCode + JetBrains + CLI</span>
-          </div>
-          <div class="highlight-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span data-i18n="hero.highlightSecrets">Secrets & hallucination detection</span>
-          </div>
-        </div>
-
-        <div class="code-window">
-          <div class="code-header">
-            <div class="code-dots">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="code-filename">unsafe-ai-sample.ts</span>
-          </div>
-          <div class="code-body">
-            <pre><code><span class="comment">// VibeGuard flags AI-generated risks as you type</span>
-<span class="keyword">import</span> <span class="string">"react-virtualized-auto-sizer"</span>; <span class="warning">⚠ hallucinated package</span>
-
-<span class="keyword">const</span> OPENAI_API_KEY = <span class="string">"sk-proj-aaaaaaaaaaaaaaaaaaaaaaaa"</span>; <span class="warning">⚠ hardcoded secret</span>
-
-<span class="keyword">const</span> app = {
-  debug: <span class="boolean">true</span>, <span class="warning">⚠ unsafe config</span>
-};
-
-<span class="keyword">export function</span> <span class="function">renderPreview</span>(userInput: <span class="type">string</span>) {
-  document.<span class="function">getElementById</span>(<span class="string">"preview"</span>)!.innerHTML = userInput; <span class="warning">⚠ XSS via innerHTML</span>
-}</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust Badges -->
-    <section class="trust-badges">
-      <div class="container">
-        <p class="trust-label" data-i18n="trust.label">Works where you code</p>
-        <div class="badges">
-          <div class="badge-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <span data-i18n="trust.vscode">VSCode</span>
-          </div>
-          <div class="badge-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            <span data-i18n="trust.jetbrains">JetBrains</span>
-          </div>
-          <div class="badge-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
-            <span data-i18n="trust.node">Node.js 22 LTS</span>
-          </div>
-          <div class="badge-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
-            <span data-i18n="trust.rust">Rust LSP</span>
-          </div>
-          <div class="badge-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6-3.9a1.72 1.72 0 0 0-1.7 0l-10 6.5C2.8 9.1 2 10.2 2 10.8v6.3c0 1 .6 1.9 1.5 2.3l6 3.9a1.72 1.72 0 0 0 1.7 0l10-6.5c.9-.5 1.8-1.5 1.8-2.5Z"/><path d="M10 21.8V14L2.5 9.1"/><path d="M10 14l11.5-6.9"/><path d="M14 19.8l-4-2.6"/><path d="M18 16.9l-4-2.5"/></svg>
-            <span data-i18n="trust.docker">Docker Ready</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats-section section">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-number" data-target="50" data-suffix="ms">0</div>
-            <div class="stat-label" data-i18n="stats.latency">L1 detection latency</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="3" data-suffix="">0</div>
-            <div class="stat-label" data-i18n="stats.layers">Detection layers</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="5" data-suffix="+">0</div>
-            <div class="stat-label" data-i18n="stats.integrations">Editor & platform integrations</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="100" data-suffix="%">0</div>
-            <div class="stat-label" data-i18n="stats.opensource">Open source core</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Problem Section -->
-    <section id="problem" class="problem-section section">
-      <div class="glow-right"></div>
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="problem.eyebrow">Why VibeGuard?</span>
-          <h2 class="section-title" data-i18n="problem.title">AI coding assistants are fast — but they make dangerous mistakes</h2>
-          <p class="section-desc" data-i18n="problem.desc">VibeGuard catches those mistakes as you type, before they reach production.</p>
-        </div>
-        <div class="cards-grid four-cols">
-          <div class="card glow-border">
-            <div class="card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            </div>
-            <h3 data-i18n="problem.hallucinatedTitle">Hallucinated packages</h3>
-            <p data-i18n="problem.hallucinatedDesc">AI invents plausible npm, PyPI, Cargo, Go, and Maven package names. VibeGuard verifies them against registries before you install.</p>
-          </div>
-          <div class="card glow-border">
-            <div class="card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
-            </div>
-            <h3 data-i18n="problem.secretsTitle">Hardcoded secrets</h3>
-            <p data-i18n="problem.secretsDesc">API keys, tokens, and credentials left in source are caught with provider-specific signatures and entropy scoring.</p>
-          </div>
-          <div class="card glow-border">
-            <div class="card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
-            <h3 data-i18n="problem.configTitle">Unsafe configurations</h3>
-            <p data-i18n="problem.configDesc">Debug mode, wildcard CORS, disabled TLS, and weak password hashing are flagged with mechanical quick fixes.</p>
-          </div>
-          <div class="card glow-border">
-            <div class="card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            </div>
-            <h3 data-i18n="problem.patternsTitle">Insecure AI patterns</h3>
-            <p data-i18n="problem.patternsDesc">Injection, XSS, SSRF, path traversal, and unsafe redirects are detected by L2 AST analysis and L3 semantic checks.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Live Terminal Demo -->
-    <section class="terminal-demo-section section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="terminal.eyebrow">Live Scan</span>
-          <h2 class="section-title"><span data-i18n="terminal.title">Watch it </span><span class="text-gradient" data-i18n="terminal.titleHighlight">work</span></h2>
-          <p class="section-desc" data-i18n="terminal.desc">A real VibeGuard CLI scan, replayed line by line.</p>
-        </div>
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <span></span><span></span><span></span>
-            </div>
-            <span data-i18n="terminal.header">vibeguard-cli</span>
-          </div>
-          <div class="terminal-body">
-            <div class="terminal-line">
-              <span class="terminal-prompt">$</span>
-              <span class="terminal-command" id="typedCommand"></span>
-              <span class="terminal-cursor" id="terminalCursor">_</span>
-            </div>
-            <div class="terminal-output" id="terminalOutput"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features Section -->
-    <section id="features" class="features-section section alt-bg">
-      <div class="glow-center"></div>
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="features.eyebrow">Key Features</span>
-          <h2 class="section-title"><span data-i18n="features.title">Security that fits </span><span class="text-gradient" data-i18n="features.titleHighlight">your workflow</span></h2>
-          <p class="section-desc" data-i18n="features.desc">From IDE autocomplete to CI pipelines, VibeGuard layers security checks where AI-generated code actually lives.</p>
-        </div>
-        <div class="cards-grid three-cols">
-          <div class="card feature-card glow-border">
-            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></div>
-            <h3 data-i18n="features.vscodeTitle">VSCode Extension</h3>
-            <p data-i18n="features.vscodeDesc">Real-time diagnostics with a findings sidebar, quick fixes, and edit-time scanning.</p>
-          </div>
-          <div class="card feature-card glow-border">
-            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
-            <h3 data-i18n="features.jetbrainsTitle">JetBrains Plugin</h3>
-            <p data-i18n="features.jetbrainsDesc">Bundled LSP server for JetBrains 2025.2+ IDEs with matching diagnostics and code actions.</p>
-          </div>
-          <div class="card feature-card glow-border">
-            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></div>
-            <h3 data-i18n="features.l1Title">L1 Hallucination Detector</h3>
-            <p data-i18n="features.l1Desc">Instant package checks across 5 registries, Java class imports, hardcoded secrets, and 31 AI error patterns.</p>
-          </div>
-          <div class="card feature-card glow-border">
-            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .586.396"/><path d="M6 18a4 4 0 0 1-1.758-1.136"/><path d="M19.758 16.864A4 4 0 0 1 18 18"/></svg></div>
-            <h3 data-i18n="features.l2Title">L2 Tree-sitter SAST</h3>
-            <p data-i18n="features.l2Desc">JS/TS/Python/Java injection, XSS, SSRF, deserialization, redirects, and info leakage detection.</p>
-          </div>
-          <div class="card feature-card glow-border">
-            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg></div>
-            <h3 data-i18n="features.cliTitle">CLI Scanner</h3>
-            <p data-i18n="features.cliDesc">Local and CI usage with JSON, SARIF, and Markdown output. Docker-ready for any pipeline.</p>
-          </div>
-          <div class="card feature-card glow-border">
-            <div class="card-icon accent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></div>
-            <h3 data-i18n="features.dashboardTitle">Team Dashboard</h3>
-            <p data-i18n="features.dashboardDesc">Deployable dashboard with developer risk, compliance evidence, trend views, and audit logs.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture Section -->
-    <section id="architecture" class="architecture-section section">
-      <div class="glow-left"></div>
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="architecture.eyebrow">Architecture</span>
-          <h2 class="section-title"><span class="text-gradient" data-i18n="architecture.title">Three layers</span><span data-i18n="architecture.titleHighlight"> of defense, one smooth experience</span></h2>
-          <p class="section-desc" data-i18n="architecture.desc">VibeGuard runs fast local checks first, then escalates to deeper static and semantic analysis only when needed.</p>
-        </div>
-
-        <div class="arch-diagram">
-          <div class="arch-box">
-            <strong data-i18n="architecture.editor">Editor / IDE</strong>
-            <div class="arch-sub" data-i18n="architecture.editorSub">VSCode · JetBrains · Any LSP Client</div>
-          </div>
-          <div class="arch-line"><span class="arch-flow"></span></div>
-          <div class="arch-box highlighted">
-            <strong data-i18n="architecture.lsp">VibeGuard LSP</strong>
-            <div class="arch-sub" data-i18n="architecture.lspSub">Node / Rust</div>
-          </div>
-          <div class="arch-layers">
-            <div class="arch-layer"><span class="layer-pulse"></span><strong data-i18n="architecture.layerL1">L1</strong><span data-i18n="architecture.layerSpeed1">&lt; 50 ms</span></div>
-            <div class="arch-layer"><span class="layer-pulse"></span><strong data-i18n="architecture.layerL2">L2</strong><span data-i18n="architecture.layerSpeed2">&lt; 2 s</span></div>
-            <div class="arch-layer"><span class="layer-pulse"></span><strong data-i18n="architecture.layerL3">L3</strong><span data-i18n="architecture.layerSpeed3">&lt; 5 s</span></div>
-          </div>
-          <div class="arch-bottom">
-            <div class="arch-box small" data-i18n="architecture.findingsDb">SQLite findings.db</div>
-            <div class="arch-box small" data-i18n="architecture.registries">npm / PyPI / Cargo / Go / Maven</div>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="arch-table">
-            <thead>
-              <tr><th data-i18n="architecture.tableLayer">Layer</th><th data-i18n="architecture.tableWhat">What</th><th data-i18n="architecture.tableSpeed">Speed</th><th data-i18n="architecture.tableHow">How</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="layer-name">L1</td><td data-i18n="architecture.l1What">Hallucinated packages, secrets, config, AI patterns</td><td data-i18n="architecture.l1Speed">&lt; 50 ms</td><td data-i18n="architecture.l1How">Regex + entropy + seed catalog</td></tr>
-              <tr><td class="layer-name">L2</td><td data-i18n="architecture.l2What">SQL injection, XSS, SSRF, path traversal, etc.</td><td data-i18n="architecture.l2Speed">&lt; 2 s</td><td data-i18n="architecture.l2How">Tree-sitter WASM AST analysis</td></tr>
-              <tr><td class="layer-name">L3</td><td data-i18n="architecture.l3What">Missing auth/rate-limit/validation, semantic gaps</td><td data-i18n="architecture.l3Speed">&lt; 5 s</td><td data-i18n="architecture.l3How">LLM + local heuristics</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Demo Section -->
-    <section id="demo" class="demo-section section alt-bg">
-      <div class="glow-right"></div>
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="demo.eyebrow">Demo</span>
-          <h2 class="section-title"><span data-i18n="demo.title">See VibeGuard in </span><span class="text-gradient" data-i18n="demo.titleHighlight">your editor</span><span data-i18n="demo.titleRest"></span></h2>
-          <p class="section-desc" data-i18n="demo.desc">From the first keystroke to the final commit, VibeGuard keeps unsafe AI-generated code out of production.</p>
-        </div>
-
-        <div class="video-card" id="videoCard">
-          <img src="./assets/demonstration/realtime-diagnostic.png" alt="VibeGuard demo preview" loading="lazy">
-          <div class="play-button">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-          <div class="video-label" data-i18n="demo.videoLabel">Watch the 14-second CLI demo</div>
-        </div>
-
-        <div class="screenshots-grid">
-          <div class="screenshot-card" data-img="./assets/demonstration/realtime-diagnostic.png">
-            <div class="screenshot-img">
-              <img src="./assets/demonstration/realtime-diagnostic.png" alt="Real-time diagnostics" loading="lazy">
-            </div>
-            <div class="screenshot-info">
-              <h3 data-i18n="demo.realtimeTitle">Real-time diagnostics</h3>
-              <p data-i18n="demo.realtimeDesc">Issues surface instantly as you edit, with severity indicators and rule IDs.</p>
-            </div>
-          </div>
-          <div class="screenshot-card" data-img="./assets/demonstration/hover-tooltip.png">
-            <div class="screenshot-img">
-              <img src="./assets/demonstration/hover-tooltip.png" alt="Hover for details" loading="lazy">
-            </div>
-            <div class="screenshot-info">
-              <h3 data-i18n="demo.hoverTitle">Hover for details</h3>
-              <p data-i18n="demo.hoverDesc">Rich tooltips explain why a package is suspicious and suggest verified alternatives.</p>
-            </div>
-          </div>
-          <div class="screenshot-card" data-img="./assets/demonstration/quick-fix.png">
-            <div class="screenshot-img">
-              <img src="./assets/demonstration/quick-fix.png" alt="Quick Fix menu" loading="lazy">
-            </div>
-            <div class="screenshot-info">
-              <h3 data-i18n="demo.quickfixTitle">Quick Fix menu</h3>
-              <p data-i18n="demo.quickfixDesc">Apply safe mechanical fixes — read secrets from env, swap unsafe calls, ignore false positives.</p>
-            </div>
-          </div>
-          <div class="screenshot-card" data-img="./assets/demonstration/problems-panel.png">
-            <div class="screenshot-img">
-              <img src="./assets/demonstration/problems-panel.png" alt="Problems panel" loading="lazy">
-            </div>
-            <div class="screenshot-info">
-              <h3 data-i18n="demo.problemsTitle">Problems panel</h3>
-              <p data-i18n="demo.problemsDesc">All findings across your workspace in one place, ready for review and batch action.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Integrations Section -->
-    <section id="integrations" class="integrations-section section">
-      <div class="glow-left"></div>
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="integrations.eyebrow">Integrations</span>
-          <h2 class="section-title"><span data-i18n="integrations.title">Install VibeGuard </span><span class="text-gradient" data-i18n="integrations.titleHighlight">anywhere</span><span data-i18n="integrations.titleRest"> you ship code</span></h2>
-          <p class="section-desc" data-i18n="integrations.desc">One scanner, many surfaces. Plug it into your editor, terminal, container pipeline, or GitHub workflow.</p>
-        </div>
-
-        <div class="tabs">
-          <div class="tab-buttons">
-            <button class="tab-btn active" data-tab="vscode" data-i18n="integrations.tabVscode">VSCode</button>
-            <button class="tab-btn" data-tab="jetbrains" data-i18n="integrations.tabJetbrains">JetBrains</button>
-            <button class="tab-btn" data-tab="cli" data-i18n="integrations.tabCli">CLI</button>
-            <button class="tab-btn" data-tab="docker" data-i18n="integrations.tabDocker">Docker</button>
-            <button class="tab-btn" data-tab="github" data-i18n="integrations.tabGithub">GitHub Action</button>
-          </div>
-          <div class="tab-content">
-            <div class="tab-panel active" data-panel="vscode">
-              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> <span data-i18n="integrations.vscodeTitle">VSCode</span></div>
-              <div class="code-block"><pre><code>ext install vibeguard.vibeguard</code></pre><button class="copy-btn" data-code="ext install vibeguard.vibeguard" data-i18n="integrations.copy">Copy</button></div>
-              <a href="#" class="tab-link" data-i18n="integrations.vscodeLink">Open in VSCode Marketplace →</a>
-            </div>
-            <div class="tab-panel" data-panel="jetbrains">
-              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> <span data-i18n="integrations.jetbrainsTitle">JetBrains</span></div>
-              <div class="code-block"><pre><code>Settings → Plugins → Marketplace → Search VibeGuard</code></pre><button class="copy-btn" data-code="Settings → Plugins → Marketplace → Search VibeGuard" data-i18n="integrations.copy">Copy</button></div>
-              <a href="#" class="tab-link" data-i18n="integrations.jetbrainsLink">Open in JetBrains Marketplace →</a>
-            </div>
-            <div class="tab-panel" data-panel="cli">
-              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg> <span data-i18n="integrations.cliTitle">CLI</span></div>
-              <div class="code-block"><pre><code>git clone https://github.com/Unclecheng-li/VibeGuard.git</code></pre><button class="copy-btn" data-code="git clone https://github.com/Unclecheng-li/VibeGuard.git" data-i18n="integrations.copy">Copy</button></div>
-              <div class="code-block"><pre><code>cd VibeGuard && npm install && npm run build</code></pre><button class="copy-btn" data-code="cd VibeGuard && npm install && npm run build" data-i18n="integrations.copy">Copy</button></div>
-              <div class="code-block"><pre><code>node dist/cli.js scan . --fail-on high</code></pre><button class="copy-btn" data-code="node dist/cli.js scan . --fail-on high" data-i18n="integrations.copy">Copy</button></div>
-            </div>
-            <div class="tab-panel" data-panel="docker">
-              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6-3.9a1.72 1.72 0 0 0-1.7 0l-10 6.5C2.8 9.1 2 10.2 2 10.8v6.3c0 1 .6 1.9 1.5 2.3l6 3.9a1.72 1.72 0 0 0 1.7 0l10-6.5c.9-.5 1.8-1.5 1.8-2.5Z"/><path d="M10 21.8V14L2.5 9.1"/><path d="M10 14l11.5-6.9"/><path d="M14 19.8l-4-2.6"/><path d="M18 16.9l-4-2.5"/></svg> <span data-i18n="integrations.dockerTitle">Docker</span></div>
-              <div class="code-block"><pre><code>docker build -t vibeguard:local .</code></pre><button class="copy-btn" data-code="docker build -t vibeguard:local ." data-i18n="integrations.copy">Copy</button></div>
-              <div class="code-block"><pre><code>docker run --rm -v "$PWD:/workspace" vibeguard:local scan /workspace --fail-on high</code></pre><button class="copy-btn" data-code='docker run --rm -v "$PWD:/workspace" vibeguard:local scan /workspace --fail-on high' data-i18n="integrations.copy">Copy</button></div>
-            </div>
-            <div class="tab-panel" data-panel="github">
-              <div class="tab-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> <span data-i18n="integrations.tabGithub">GitHub Action</span></div>
-              <p class="code-label" data-i18n="integrations.githubLabel">Add to .github/workflows/vibeguard.yml</p>
-              <div class="code-block"><pre><code>- uses: vibeguard/vibeguard@v1
-  with:
-    path: .
-    mode: full-scan
-    fail_on: critical
-    sarif: vibeguard.sarif</code></pre><button class="copy-btn" data-code="- uses: vibeguard/vibeguard@v1
-  with:
-    path: .
-    mode: full-scan
-    fail_on: critical
-    sarif: vibeguard.sarif" data-i18n="integrations.copy">Copy</button></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Community Section -->
-    <section id="community" class="community-section section alt-bg">
-      <div class="glow-top"></div>
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="community.eyebrow">Community</span>
-          <h2 class="section-title"><span data-i18n="community.title">Join the </span><span class="text-gradient" data-i18n="community.titleHighlight">VibeGuard Community</span></h2>
-          <p class="section-desc" data-i18n="community.desc">Connect with developers, contribute to the project, and get support from the community.</p>
-        </div>
-
-        <div class="community-grid">
-          <div class="community-card">
-            <h3 data-i18n="community.chatTitle">Join Our Chat</h3>
-            <p data-i18n="community.chatDesc">Connect with other VibeGuard users and developers in real-time.</p>
-            <div class="qr-code">
-              <img src="./assets/社区交流群.jpg" alt="Community Chat QR Code" loading="lazy">
-            </div>
-            <p class="qr-desc" data-i18n="community.chatQrDesc">Scan the QR code to join the community chat</p>
-          </div>
-
-          <div class="community-card">
-            <h3 data-i18n="community.devTitle">Developer Group</h3>
-            <p data-i18n="community.devDesc">Discuss development, contribute code, and shape the future of VibeGuard.</p>
-            <div class="qr-code">
-              <img src="./assets/开发者群聊.png" alt="Developer Group QR Code" loading="lazy">
-            </div>
-            <p class="qr-desc" data-i18n="community.devQrDesc">Scan the QR code to join the developer group</p>
-          </div>
-        </div>
-
-        <div class="contribute-section">
-          <h3 data-i18n="community.contributeTitle">Contribute to VibeGuard</h3>
-          <p data-i18n="community.contributeDesc">Help improve VibeGuard by reporting issues, suggesting features, or submitting pull requests.</p>
-          <div class="contribute-buttons">
-            <a href="https://github.com/Unclecheng-li/VibeGuard/issues" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="community.reportIssues">Report Issues</a>
-            <a href="https://github.com/Unclecheng-li/VibeGuard" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="community.contributeCode">Contribute Code</a>
-          </div>
+          <a href="https://github.com/Unclecheng-li/DeepSec" target="_blank" rel="noopener" class="btn-cyber">
+            <i class="fa-solid fa-code-pull-request"></i> <span data-i18n="community.contribute">Contribute Code</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#hero" class="logo">
-            <div class="logo-icon">
-              <img src="./assets/VibeGuardIcon.svg" alt="" width="24" height="24">
-            </div>
-            <span class="logo-text">VibeGuard</span>
+          <a href="#hero" class="nav-logo">
+            <img src="./assets/DeepSecIcon.png" alt="DeepSec Logo" width="34" height="34">
+            <span class="logo-text">Deep<span class="text-accent">Sec</span></span>
           </a>
-          <p data-i18n="footer.brand">IDE-first security scanner for AI-generated code. Catch what AI missed before it reaches production.</p>
-          <a href="https://github.com/Unclecheng-li/VibeGuard" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          </a>
+          <p class="footer-slogan" data-i18n="footer.slogan">Catch what AI missed. Penetrate what others can't.</p>
+          <p class="footer-desc" data-i18n="footer.brand">AI Security Platform — Shield code audit + Spear authorized penetration testing.</p>
+          <div class="footer-social">
+            <a href="https://github.com/Unclecheng-li/DeepSec" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.product">Product</h4>
           <ul>
-            <li><a href="#features" data-i18n="footer.features">Features</a></li>
-            <li><a href="#architecture" data-i18n="footer.architecture">Architecture</a></li>
-            <li><a href="#demo" data-i18n="footer.demo">Demo</a></li>
-            <li><a href="#community" data-i18n="footer.communityLink">Community</a></li>
+            <li><a href="#features" data-i18n="nav.features">Features</a></li>
+            <li><a href="#quickstart" data-i18n="nav.quickstart">Quick Start</a></li>
+            <li><a href="#architecture" data-i18n="nav.architecture">Architecture</a></li>
+            <li><a href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.resources">Resources</h4>
           <ul>
-            <li><a href="https://github.com/Unclecheng-li/VibeGuard#readme" target="_blank" rel="noopener" data-i18n="footer.documentation">Documentation</a></li>
-            <li><a href="https://github.com/Unclecheng-li/VibeGuard#cli" target="_blank" rel="noopener" data-i18n="footer.cliRef">CLI Reference</a></li>
-            <li><a href="https://github.com/Unclecheng-li/VibeGuard#configuration" target="_blank" rel="noopener" data-i18n="footer.configuration">Configuration</a></li>
-            <li><a href="https://github.com/Unclecheng-li/VibeGuard#github-action" target="_blank" rel="noopener" data-i18n="footer.githubAction">GitHub Action</a></li>
+            <li><a href="https://github.com/Unclecheng-li/DeepSec#readme" target="_blank" rel="noopener" data-i18n="footer.docs">Documentation</a></li>
+            <li><a href="https://github.com/Unclecheng-li/DeepSec/issues" target="_blank" rel="noopener" data-i18n="footer.issues">Issues</a></li>
+            <li><a href="https://github.com/Unclecheng-li/DeepSec/discussions" target="_blank" rel="noopener" data-i18n="footer.discussions">Discussions</a></li>
+            <li><a href="https://github.com/Unclecheng-li/DeepSec/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">MIT License</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer.community">Community</h4>
-          <ul>
-            <li><a href="https://github.com/Unclecheng-li/VibeGuard" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a></li>
-            <li><a href="https://github.com/Unclecheng-li/VibeGuard/issues" target="_blank" rel="noopener" data-i18n="footer.issues">Issues</a></li>
-            <li><a href="https://github.com/Unclecheng-li/VibeGuard/discussions" target="_blank" rel="noopener" data-i18n="footer.discussions">Discussions</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4 data-i18n="footer.legal">Legal</h4>
-          <ul>
-            <li><a href="https://github.com/Unclecheng-li/VibeGuard/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">MIT License</a></li>
-          </ul>
+          <h4 data-i18n="footer.securityTitle">Security Notice</h4>
+          <p class="footer-security" data-i18n="footer.security">Spear is engineered for authorized security testing only. Always obtain explicit written permission before testing any system you do not own.</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p data-i18n="footer.bottom1">© 2026 VibeGuard contributors. MIT License.</p>
-        <p data-i18n="footer.bottom2">Built with care for developers who ship AI-generated code.</p>
+        <span data-i18n="footer.copyright">© 2026 DeepSec contributors. MIT License.</span>
+        <span class="footer-status"><span class="status-dot"></span><span data-i18n="footer.status">ALL SYSTEMS OPERATIONAL</span></span>
       </div>
     </div>
   </footer>
 
-  <!-- Modals -->
-  <div class="modal" id="imageModal">
-    <div class="modal-content">
-      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-      <img src="" alt="Screenshot" id="modalImage">
-    </div>
-  </div>
+  <!-- Toast -->
+  <div class="toast-cyber" id="toast" data-i18n="toast.copied">Copied to clipboard</div>
 
-  <div class="modal" id="videoModal">
-    <div class="modal-content video-modal">
-      <button class="modal-close" id="videoClose" aria-label="Close">×</button>
-      <video src="./assets/vibeguard-demo.mp4" controls id="modalVideo"></video>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" data-i18n="toast.copied">Copied to clipboard</div>
-
-  <script src="./js/main.js"></script>
+  <!-- Bootstrap 5.3 bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom script -->
+  <script src="./script.js?v=3"></script>
 </body>
 </html>

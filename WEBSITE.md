@@ -1,4 +1,4 @@
-# VibeGuard 官方网站（纯静态版）
+# DeepSec 官方网站（纯静态版）
 
 本项目为纯静态网站实现，无需 Node.js、Vite 或 React 构建。所有网页文件位于项目根目录，可直接双击 `index.html` 打开，也可部署到 GitHub Pages 或任何静态托管服务。
 
@@ -11,9 +11,9 @@
 ├── js/
 │   └── main.js         # 交互逻辑
 ├── assets/             # 品牌图标、功能截图、演示视频
-│   ├── VibeGuardIcon.svg
+│   ├── DeepSecIcon.png
 │   ├── demonstration/
-│   └── vibeguard-demo.mp4
+│   └── deepsec-demo.mp4
 ├── README.md           # 项目说明
 └── WEBSITE.md          # 本文件
 ```
@@ -29,7 +29,7 @@
 ### 方式二：本地静态服务器
 
 ```bash
-cd "c:\Users\UncleC\Desktop\VibeGuard 营销宣传材料"
+cd "c:\Users\UncleC\Desktop\vibeguard.com"
 python -m http.server 8080
 ```
 
@@ -43,7 +43,7 @@ python -m http.server 8080
 4. **Branch** 选择你的默认分支（如 `main`），**Folder** 选择 `/(root)`。
 5. 保存后等待 1-2 分钟，访问 `https://<username>.github.io/<repo>/`。
 
-> 示例：仓库为 `Unclecheng-li/VibeGuard`，则地址为 `https://unclecheng-li.github.io/VibeGuard/`
+> 示例：仓库为 `Unclecheng-li/DeepSec`，则地址为 `https://unclecheng-li.github.io/DeepSec/`
 
 ### 通过 GitHub Actions 自动部署（可选）
 
