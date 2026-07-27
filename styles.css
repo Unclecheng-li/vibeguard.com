@@ -168,13 +168,13 @@ main, .site-footer { position: relative; z-index: 1; }
 .marquee-track {
   display: inline-flex;
   white-space: nowrap;
-  animation: marquee 40s linear infinite;
+  will-change: transform;
+  transition: transform 30s linear;
+}
+.marquee-track.is-scrolling {
+  transform: translateX(-50%);
 }
 .top-bar-marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 .marquee-item {
   display: inline-flex;
   align-items: center;

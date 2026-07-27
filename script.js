@@ -630,4 +630,29 @@
     });
   }
   applyLang(currentLang);
+
+  /* ============ Top Bar Marquee via JS ============ */
+  (function initMarquee() {
+    var track = document.querySelector('.marquee-track');
+    var container = document.querySelector('.top-bar-marquee');
+    if (!track || !container) return;
+
+    function loop() {
+      track.classList.remove('is-scrolling');
+      track.style.transform = 'translateX(0)';
+      // force reflow
+      void track.offsetWidth;
+      track.classList.add('is-scrolling');
+      track.style.transform = 'translateX(-50%)';
+    }
+
+    track.addEventListener('transitionend', function (e) {
+      if (e.propertyName === 'transform') {
+        loop();
+      }
+    });
+
+    // Delay start slightly after page load to avoid stutter
+    setTimeout(loop, 300);
+  })();
 })();
