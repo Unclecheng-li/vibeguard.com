@@ -1332,7 +1332,8 @@ main, .site-footer { position: relative; z-index: 1; }
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(circle at 50% 8%, rgba(45, 53, 70, 0.16), transparent 32%),
+    radial-gradient(circle at 50% 8%, rgba(45, 53, 70, 0.18), transparent 34%),
+    radial-gradient(circle at 50% 112%, rgba(0, 102, 255, 0.09), transparent 46%),
     var(--bg);
 }
 
@@ -1384,7 +1385,7 @@ main, .site-footer { position: relative; z-index: 1; }
 
 .light-experience-shell .scene-preview .page-source {
   flex: none;
-  transform: scale(0.86);
+  transform: scale(0.94);
   transform-origin: center;
   box-shadow: 0 32px 90px rgba(0, 0, 0, 0.58);
 }
@@ -1400,7 +1401,7 @@ main, .site-footer { position: relative; z-index: 1; }
   width: 1440px;
   height: 810px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 28px;
   color: #f6f7fb;
   background:
@@ -1967,3 +1968,27 @@ main, .site-footer { position: relative; z-index: 1; }
   }
 }
 
+
+
+/* ============================================================
+   POLISH - rendering, focus & anchor refinements
+   ============================================================ */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #1e3f7d var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(0, 212, 255, 0.8);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--topbar-h) + var(--header-h) + 16px);
+}

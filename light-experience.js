@@ -19,7 +19,7 @@ const COLOR_PRESETS = ['#ffb36b', '#ffd9a3', '#8fdcff', '#c79cff', '#ff5f7f'];
 
 const INITIAL_LIGHT = {
   enabled: true,
-  angle: 34,
+  angle: 38,
   brightness: 1450,
   color: '#ffb36b'
 };
@@ -363,7 +363,7 @@ function hexToUpper(hex) {
     const sourceWidth = pageSource.offsetWidth || 1440;
     const sourceHeight = pageSource.offsetHeight || 810;
     const portrait = height > width * 1.16;
-    const pageWidth = portrait ? 7.2 : 12.8;
+    const pageWidth = portrait ? 8.3 : 14.6;
     const pageHeight = pageWidth * (sourceHeight / sourceWidth);
     pageMesh.scale.set(pageWidth, pageHeight, 1);
     backing.scale.set(pageWidth, pageHeight, 1);
@@ -381,8 +381,8 @@ function hexToUpper(hex) {
       previous.copy(position);
     }
 
-    const fitHeight = pageHeight + 3.1;
-    const fitWidth = pageWidth + 1.25;
+    const fitHeight = pageHeight + 2.35;
+    const fitWidth = pageWidth + 0.7;
     const halfFov = THREE.MathUtils.degToRad(camera.fov * 0.5);
     const distanceForHeight = fitHeight / (2 * Math.tan(halfFov));
     const distanceForWidth = fitWidth / (2 * Math.tan(halfFov) * camera.aspect);
