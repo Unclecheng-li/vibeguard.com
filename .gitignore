@@ -11,3 +11,6 @@
 
 # Local-only notes
 *.local
+
+# Local verification screenshots
+hero-screenshot*.png

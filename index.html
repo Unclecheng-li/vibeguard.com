@@ -18,7 +18,18 @@
   <!-- Font Awesome 6.4 -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <!-- Custom styles -->
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <!-- Three.js + HTML-in-Canvas import map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/",
+      "three-html-render": "https://cdn.jsdelivr.net/npm/three-html-render@0.1.2/dist/polyfill.mjs",
+      "three-html-render/polyfill": "https://cdn.jsdelivr.net/npm/three-html-render@0.1.2/dist/polyfill.mjs"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -119,91 +130,100 @@
 
   <main>
     <!-- ============ Hero Section ============ -->
-    <section id="hero" class="hero">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <!-- Left: copy -->
-          <div class="col-lg-6">
-            <div class="hero-badge">
-              <span class="pulse-dot"></span>
-              <span data-i18n="hero.badge">OPEN SOURCE // MIT LICENSE</span>
-            </div>
-            <h1 class="hero-title">
-              <span data-i18n="hero.title1">Catch what</span>
-              <span class="title-accent glitch" data-text="AI missed" data-i18n="hero.title2">AI missed</span><br>
-              <span class="title-dim" data-i18n="hero.title3">in your code</span>
+    <section id="hero" class="hero light-experience-shell" aria-label="DeepSec interactive light experience">
+      <canvas id="lightCanvas" class="webgl-canvas" aria-label="Interactive DeepSec light study"></canvas>
+
+      <!-- HTML surface rendered as the 3D page texture. Placed after the canvas
+           so it is briefly visible while the texture initializes, matching the
+           original HTML-Light-Demo preview behaviour. -->
+      <div id="pageSource" class="page-source" aria-hidden="true">
+        <header class="page-header">
+          <div class="page-brand">
+            <span class="page-logo-wrap">
+              <img src="./assets/DeepSecIcon.png" alt="">
+            </span>
+            <span>DeepSec</span>
+            <span class="page-brand-suffix">AI SECURITY</span>
+          </div>
+          <div class="page-status"><span></span> SYSTEM ONLINE</div>
+        </header>
+
+        <div class="page-main">
+          <section class="page-copy" aria-labelledby="deepsec-title">
+            <p class="page-kicker">01 / DEFENSE-IN-DEPTH</p>
+            <h1 id="deepsec-title">
+              Catch what<br>
+              <span>AI missed</span> in your code.
             </h1>
-            <p class="hero-subtitle" data-i18n="hero.subtitle">AI Security Platform — Shield code audit + Spear authorized penetration testing</p>
-            <p class="hero-slogan"><span class="prompt-prefix">&gt;_</span> <span data-i18n="hero.slogan">Catch what AI missed. Penetrate what others can't.</span></p>
+            <p class="page-subtitle">
+              AI Security Platform — Shield code audit + Spear authorized penetration testing.
+            </p>
 
-            <div class="hero-buttons">
-              <a href="#cta" class="btn-cyber">
-                <i class="fa-solid fa-terminal"></i>
-                <span data-i18n="hero.install">Install DeepSec</span>
-              </a>
-              <a href="https://github.com/Unclecheng-li/DeepSec" target="_blank" rel="noopener" class="btn-ghost">
-                <i class="fa-brands fa-github"></i>
-                <span data-i18n="hero.github">View on GitHub</span>
-              </a>
+            <div class="concepts" data-interactive>
+              <div class="concept-list" role="list" aria-label="DeepSec engine model">
+                <button type="button" data-concept="Shield" class="is-active" aria-pressed="true"><span>01</span>Shield</button>
+                <button type="button" data-concept="Spear" aria-pressed="false"><span>02</span>Spear</button>
+                <button type="button" data-concept="Hallucination" aria-pressed="false"><span>03</span>Hallucination</button>
+                <button type="button" data-concept="L3 Semantic" aria-pressed="false"><span>04</span>L3 Semantic</button>
+              </div>
+              <p class="concept-description"><span id="conceptLabel">Shield</span><span id="conceptDesc">3-layer static analysis that catches secrets, unsafe configs and AI-generated vulnerabilities.</span></p>
+            </div>
+          </section>
+
+          <aside class="light-controls" data-interactive aria-label="Spotlight controls">
+            <div class="control-heading">
+              <div>
+                <p>LIGHT CONTROL</p>
+                <span>PHYSICAL SPOT / 01</span>
+              </div>
+              <button type="button" id="powerToggle" class="power-toggle is-on" aria-pressed="true" aria-label="Turn spotlight off">
+                <span></span>ON
+              </button>
             </div>
 
-            <div class="hero-stats">
-              <div class="hstat">
-                <div class="hstat-num" data-count="3">0</div>
-                <div class="hstat-label" data-i18n="hero.stat1">Detection Layers</div>
-              </div>
-              <div class="hstat">
-                <div class="hstat-num" data-count="40" data-suffix="+">0</div>
-                <div class="hstat-label" data-i18n="hero.stat2">Security Skills</div>
-              </div>
-              <div class="hstat">
-                <div class="hstat-num" data-count="5">0</div>
-                <div class="hstat-label" data-i18n="hero.stat3">Platforms</div>
-              </div>
-              <div class="hstat">
-                <div class="hstat-num" data-count="100" data-suffix="%">0</div>
-                <div class="hstat-label" data-i18n="hero.stat4">Open Source</div>
-              </div>
-            </div>
-          </div>
+            <label class="control-row">
+              <span class="control-label"><b>BEAM</b><output id="beamOutput">34°</output></span>
+              <input id="beamInput" type="range" min="16" max="58" step="1" value="34" aria-label="Spotlight beam angle">
+            </label>
 
-          <!-- Right: terminal -->
-          <div class="col-lg-6">
-            <div class="terminal-window hero-terminal">
-              <div class="terminal-header">
-                <div class="t-dots">
-                  <span class="t-dot dot-a"></span>
-                  <span class="t-dot dot-b"></span>
-                  <span class="t-dot dot-c"></span>
-                </div>
-                <span class="t-title">deepsec@localhost: ~/project</span>
-                <span class="t-live"><span class="status-dot"></span>LIVE</span>
-              </div>
-              <div class="terminal-body" id="heroTerminal">
-                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">pip install deepsec</span></div>
-                <div class="t-line"><span class="t-ok">[OK]</span> <span class="t-dim">deepsec 2.4.1 installed</span></div>
-                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">deepsec shield scan . --fail-on high</span></div>
-                <div class="t-line"><span class="t-tag">[SHIELD]</span> L1 heuristic scan ......... <span class="t-dim">12 findings (0.04s)</span></div>
-                <div class="t-line"><span class="t-tag">[SHIELD]</span> L2 AST/SAST analysis ...... <span class="t-dim">4 findings (1.8s)</span></div>
-                <div class="t-line"><span class="t-tag">[SHIELD]</span> L3 semantic audit ......... <span class="t-dim">2 findings (4.2s)</span></div>
-                <div class="t-line"><span class="t-crit">[CRITICAL]</span> hardcoded secret <span class="t-dim">src/config.ts:12</span></div>
-                <div class="t-line"><span class="t-high">[HIGH]</span> SQL injection <span class="t-dim">api/query.py:87</span></div>
-                <div class="t-line"><span class="t-ok">[OK]</span> Scan complete — exit code 1 <span class="t-dim">(--fail-on high)</span></div>
-                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">deepsec spear run --target example.com --authorized</span></div>
-                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Phase 1/4 Recon ............ <span class="t-dim">done</span></div>
-                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Phase 2/4 Fingerprint ...... <span class="t-dim">done</span></div>
-                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Phase 3/4 Exploit .......... <span class="t-dim">5 vulns confirmed</span></div>
-                <div class="t-line"><span class="t-tag2">[SPEAR]</span> Phase 4/4 Report ........... <span class="t-dim">spear-report.md</span></div>
-                <div class="t-line"><span class="t-ok">[OK]</span> Penetration test complete — <span class="t-accent">5 confirmed vulnerabilities</span></div>
+            <label class="control-row">
+              <span class="control-label"><b>BRIGHTNESS</b><output id="brightnessOutput">1450 lm</output></span>
+              <input id="brightnessInput" type="range" min="300" max="2600" step="50" value="1450" aria-label="Spotlight brightness">
+            </label>
+
+            <div class="control-row color-control">
+              <span class="control-label"><b>COLOR</b><output id="colorOutput">#FFB36B</output></span>
+              <div class="color-options" id="colorOptions">
+                <button type="button" data-color="#ffb36b" class="is-active" style="--swatch:#ffb36b" aria-label="Set light color to #ffb36b" aria-pressed="true"></button>
+                <button type="button" data-color="#ffd9a3" style="--swatch:#ffd9a3" aria-label="Set light color to #ffd9a3" aria-pressed="false"></button>
+                <button type="button" data-color="#8fdcff" style="--swatch:#8fdcff" aria-label="Set light color to #8fdcff" aria-pressed="false"></button>
+                <button type="button" data-color="#c79cff" style="--swatch:#c79cff" aria-label="Set light color to #c79cff" aria-pressed="false"></button>
+                <button type="button" data-color="#ff5f7f" style="--swatch:#ff5f7f" aria-label="Set light color to #ff5f7f" aria-pressed="false"></button>
+                <label class="custom-color" aria-label="Choose a custom light color">
+                  <input id="customColor" type="color" value="#ffb36b">
+                  <span>+</span>
+                </label>
               </div>
             </div>
-          </div>
+
+            <button type="button" id="resetLight" class="reset-light">
+              RESET LIGHT <span>↗</span>
+            </button>
+          </aside>
         </div>
+
+        <footer class="page-footer">
+          <p>SHIELD / SPEAR / L1 / L2 / L3</p>
+          <div class="drag-instruction">
+            <span class="drag-orbit" aria-hidden="true"><i></i></span>
+            <div><b>LMB PULL · RMB LIGHT</b><span>Right-drag beam · Right-click color</span></div>
+          </div>
+          <p>FOUNDATION FIRST — OPEN SOURCE WHEN READY</p>
+        </footer>
       </div>
-      <div class="hero-scroll-hint" aria-hidden="true">
-        <span data-i18n="hero.scroll">SCROLL</span>
-        <div class="scroll-line"></div>
-      </div>
+
+      <div class="scene-status" id="sceneStatus" aria-live="polite"><span></span> PREPARING HTML SURFACE</div>
+      <div class="scene-error" id="sceneError"></div>
     </section>
     <!-- ============ Demo Video Section ============ -->
     <section id="demo" class="section demo-section">
@@ -784,6 +804,8 @@
   <!-- Bootstrap 5.3 bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom script -->
-  <script src="./script.js?v=4"></script>
+  <script src="./script.js?v=5"></script>
+  <!-- DeepSec light experience -->
+  <script type="module" src="./light-experience.js?v=1"></script>
 </body>
 </html>
