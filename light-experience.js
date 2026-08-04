@@ -473,7 +473,7 @@ function hexToUpper(hex) {
       previous.copy(position);
     }
 
-    const fitHeight = pageHeight + 2.35;
+    const fitHeight = pageHeight / 0.85;
     const fitWidth = pageWidth + 0.7;
     const halfFov = THREE.MathUtils.degToRad(camera.fov * 0.5);
     const distanceForHeight = fitHeight / (2 * Math.tan(halfFov));
